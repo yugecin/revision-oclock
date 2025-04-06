@@ -36,6 +36,271 @@ class View extends WatchUi.View
 	var campos = [0.0, -100.0, 0.0];
 	var target = [0.0, 0.0, 0.0, 	0.0, 0.0, 0.0,	0.0, 0.0, 0.0,	0.0, 0.0, 0.0];
 	var tmpquat = [0.0, 0.0, 0.0, 0.0];
+/*jeanine:p:i:1;p:0;a:b;y:3.00;*/
+var a = Math.toRadians(10);
+var w = 10.0;
+// order: point closest to camera, then furthest. see revision-breakdown.pdn
+var revisionLogoPointsOuterIMMUTABLE = [
+	Math.cos(a * 0) * 90.0, Math.sin(a * 0) * 90.0, w, // 0
+	Math.cos(a * 0) * 90.0, Math.sin(a * 0) * 90.0, -w,
+	Math.cos(a * 0) * 80.0, Math.sin(a * 0) * 80.0, w,
+	Math.cos(a * 0) * 80.0, Math.sin(a * 0) * 80.0, -w,
+	Math.cos(a * 0) * 70.0, Math.sin(a * 0) * 70.0, w,
+	Math.cos(a * 0) * 70.0, Math.sin(a * 0) * 70.0, -w,
+	Math.cos(a * 1) * 70.0, Math.sin(a * 1) * 70.0, w,
+	Math.cos(a * 1) * 70.0, Math.sin(a * 1) * 70.0, -w,
+	Math.cos(a * 1) * 90.0, Math.sin(a * 1) * 90.0, w,
+	Math.cos(a * 1) * 90.0, Math.sin(a * 1) * 90.0, -w,
+	Math.cos(a * 2) * 90.0, Math.sin(a * 2) * 90.0, w,
+	Math.cos(a * 2) * 90.0, Math.sin(a * 2) * 90.0, -w,
+	Math.cos(a * 2) * 80.0, Math.sin(a * 2) * 80.0, w,
+	Math.cos(a * 2) * 80.0, Math.sin(a * 2) * 80.0, -w,
+	Math.cos(a * 2) * 70.0, Math.sin(a * 2) * 70.0, w,
+	Math.cos(a * 2) * 70.0, Math.sin(a * 2) * 70.0, -w,
+	Math.cos(a * 3) * 70.0, Math.sin(a * 3) * 70.0, w,
+	Math.cos(a * 3) * 70.0, Math.sin(a * 3) * 70.0, -w,
+	Math.cos(a * 3) * 80.0, Math.sin(a * 3) * 80.0, w,
+	Math.cos(a * 3) * 80.0, Math.sin(a * 3) * 80.0, -w,
+	Math.cos(a * 3) * 90.0, Math.sin(a * 3) * 90.0, w, // 20
+	Math.cos(a * 3) * 90.0, Math.sin(a * 3) * 90.0, -w,
+	Math.cos(a * 4) * 90.0, Math.sin(a * 4) * 90.0, w,
+	Math.cos(a * 4) * 90.0, Math.sin(a * 4) * 90.0, -w,
+	Math.cos(a * 4) * 80.0, Math.sin(a * 4) * 80.0, w,
+	Math.cos(a * 4) * 80.0, Math.sin(a * 4) * 80.0, -w,
+	Math.cos(a * 4) * 70.0, Math.sin(a * 4) * 70.0, w,
+	Math.cos(a * 4) * 70.0, Math.sin(a * 4) * 70.0, -w,
+	Math.cos(a * 5) * 80.0, Math.sin(a * 5) * 80.0, w,
+	Math.cos(a * 5) * 80.0, Math.sin(a * 5) * 80.0, -w,
+	Math.cos(a * 5) * 90.0, Math.sin(a * 5) * 90.0, w,
+	Math.cos(a * 5) * 90.0, Math.sin(a * 5) * 90.0, -w,
+	Math.cos(a * 6) * 90.0, Math.sin(a * 6) * 90.0, w,
+	Math.cos(a * 6) * 90.0, Math.sin(a * 6) * 90.0, -w,
+	Math.cos(a * 6) * 80.0, Math.sin(a * 6) * 80.0, w,
+	Math.cos(a * 6) * 80.0, Math.sin(a * 6) * 80.0, -w,
+	Math.cos(a * 7) * 80.0, Math.sin(a * 7) * 80.0, w,
+	Math.cos(a * 7) * 80.0, Math.sin(a * 7) * 80.0, -w,
+	Math.cos(a * 7) * 70.0, Math.sin(a * 7) * 70.0, w,
+	Math.cos(a * 7) * 70.0, Math.sin(a * 7) * 70.0, -w,
+	Math.cos(a * 8) * 70.0, Math.sin(a * 8) * 70.0, w, // 40
+	Math.cos(a * 8) * 70.0, Math.sin(a * 8) * 70.0, -w,
+	Math.cos(a * 7) * 90.0, Math.sin(a * 7) * 90.0, w,
+	Math.cos(a * 7) * 90.0, Math.sin(a * 7) * 90.0, -w,
+	Math.cos(a * 8) * 90.0, Math.sin(a * 8) * 90.0, w,
+	Math.cos(a * 8) * 90.0, Math.sin(a * 8) * 90.0, -w,
+	Math.cos(a * 9) * 90.0, Math.sin(a * 9) * 90.0, w,
+	Math.cos(a * 9) * 90.0, Math.sin(a * 9) * 90.0, -w,
+	Math.cos(a * 9) * 70.0, Math.sin(a * 9) * 70.0, w,
+	Math.cos(a * 9) * 70.0, Math.sin(a * 9) * 70.0, -w,
+	Math.cos(a * 10) * 70.0, Math.sin(a * 10) * 70.0, w,
+	Math.cos(a * 10) * 70.0, Math.sin(a * 10) * 70.0, -w,
+	Math.cos(a * 10) * 80.0, Math.sin(a * 10) * 80.0, w,
+	Math.cos(a * 10) * 80.0, Math.sin(a * 10) * 80.0, -w,
+	Math.cos(a * 10) * 90.0, Math.sin(a * 10) * 90.0, w,
+	Math.cos(a * 10) * 90.0, Math.sin(a * 10) * 90.0, -w,
+	Math.cos(a * 11) * 90.0, Math.sin(a * 11) * 90.0, w,
+	Math.cos(a * 11) * 90.0, Math.sin(a * 11) * 90.0, -w,
+	Math.cos(a * 11) * 80.0, Math.sin(a * 11) * 80.0, w,
+	Math.cos(a * 11) * 80.0, Math.sin(a * 11) * 80.0, -w,
+	Math.cos(a * 12) * 80.0, Math.sin(a * 12) * 80.0, w, // 60
+	Math.cos(a * 12) * 80.0, Math.sin(a * 12) * 80.0, -w,
+	Math.cos(a * 12) * 90.0, Math.sin(a * 12) * 90.0, w,
+	Math.cos(a * 12) * 90.0, Math.sin(a * 12) * 90.0, -w,
+	Math.cos(a * 13) * 90.0, Math.sin(a * 13) * 90.0, w,
+	Math.cos(a * 13) * 90.0, Math.sin(a * 13) * 90.0, -w,
+	Math.cos(a * 13) * 98.0, Math.sin(a * 13) * 98.0, w,
+	Math.cos(a * 13) * 98.0, Math.sin(a * 13) * 98.0, -w,
+	Math.cos(a * 14) * 98.0, Math.sin(a * 14) * 98.0, w,
+	Math.cos(a * 14) * 98.0, Math.sin(a * 14) * 98.0, -w,
+	Math.cos(a * 14) * 90.0, Math.sin(a * 14) * 90.0, w,
+	Math.cos(a * 14) * 90.0, Math.sin(a * 14) * 90.0, -w,
+	Math.cos(a * 13) * 80.0, Math.sin(a * 13) * 80.0, w,
+	Math.cos(a * 13) * 80.0, Math.sin(a * 13) * 80.0, -w,
+	Math.cos(a * 13) * 70.0, Math.sin(a * 13) * 70.0, w,
+	Math.cos(a * 13) * 70.0, Math.sin(a * 13) * 70.0, -w,
+	Math.cos(a * 14) * 70.0, Math.sin(a * 14) * 70.0, w,
+	Math.cos(a * 14) * 70.0, Math.sin(a * 14) * 70.0, -w,
+	Math.cos(a * 15) * 70.0, Math.sin(a * 15) * 70.0, w,
+	Math.cos(a * 15) * 70.0, Math.sin(a * 15) * 70.0, -w,
+	Math.cos(a * 15) * 90.0, Math.sin(a * 15) * 90.0, w, // 80
+	Math.cos(a * 15) * 90.0, Math.sin(a * 15) * 90.0, -w,
+	Math.cos(a * 16) * 90.0, Math.sin(a * 16) * 90.0, w,
+	Math.cos(a * 16) * 90.0, Math.sin(a * 16) * 90.0, -w,
+	Math.cos(a * 16) * 70.0, Math.sin(a * 16) * 70.0, w,
+	Math.cos(a * 16) * 70.0, Math.sin(a * 16) * 70.0, -w,
+	Math.cos(a * 17) * 70.0, Math.sin(a * 17) * 70.0, w,
+	Math.cos(a * 17) * 70.0, Math.sin(a * 17) * 70.0, -w,
+	Math.cos(a * 17) * 90.0, Math.sin(a * 17) * 90.0, w,
+	Math.cos(a * 17) * 90.0, Math.sin(a * 17) * 90.0, -w,
+	Math.cos(a * 18) * 90.0, Math.sin(a * 18) * 90.0, w,
+	Math.cos(a * 18) * 90.0, Math.sin(a * 18) * 90.0, -w,
+	Math.cos(a * 18) * 80.0, Math.sin(a * 18) * 80.0, w,
+	Math.cos(a * 18) * 80.0, Math.sin(a * 18) * 80.0, -w,
+	Math.cos(a * 18) * 70.0, Math.sin(a * 18) * 70.0, w,
+	Math.cos(a * 18) * 70.0, Math.sin(a * 18) * 70.0, -w,
+	Math.cos(a * 19) * 80.0, Math.sin(a * 19) * 80.0, w,
+	Math.cos(a * 19) * 80.0, Math.sin(a * 19) * 80.0, -w,
+	Math.cos(a * 19) * 90.0, Math.sin(a * 19) * 90.0, w,
+	Math.cos(a * 19) * 90.0, Math.sin(a * 19) * 90.0, -w,
+	Math.cos(a * 20) * 90.0, Math.sin(a * 20) * 90.0, w, // 100
+	Math.cos(a * 20) * 90.0, Math.sin(a * 20) * 90.0, -w,
+	Math.cos(a * 20) * 80.0, Math.sin(a * 20) * 80.0, w,
+	Math.cos(a * 20) * 80.0, Math.sin(a * 20) * 80.0, -w,
+	Math.cos(a * 21) * 80.0, Math.sin(a * 21) * 80.0, w,
+	Math.cos(a * 21) * 80.0, Math.sin(a * 21) * 80.0, -w,
+	Math.cos(a * 21) * 90.0, Math.sin(a * 21) * 90.0, w,
+	Math.cos(a * 21) * 90.0, Math.sin(a * 21) * 90.0, -w,
+	Math.cos(a * 22) * 90.0, Math.sin(a * 22) * 90.0, w,
+	Math.cos(a * 22) * 90.0, Math.sin(a * 22) * 90.0, -w,
+	Math.cos(a * 22) * 80.0, Math.sin(a * 22) * 80.0, w,
+	Math.cos(a * 22) * 80.0, Math.sin(a * 22) * 80.0, -w,
+	Math.cos(a * 23) * 80.0, Math.sin(a * 23) * 80.0, w,
+	Math.cos(a * 23) * 80.0, Math.sin(a * 23) * 80.0, -w,
+	Math.cos(a * 23) * 90.0, Math.sin(a * 23) * 90.0, w,
+	Math.cos(a * 23) * 90.0, Math.sin(a * 23) * 90.0, -w,
+	Math.cos(a * 24) * 90.0, Math.sin(a * 24) * 90.0, w,
+	Math.cos(a * 24) * 90.0, Math.sin(a * 24) * 90.0, -w,
+	Math.cos(a * 24) * 80.0, Math.sin(a * 24) * 80.0, w,
+	Math.cos(a * 24) * 80.0, Math.sin(a * 24) * 80.0, -w,
+	Math.cos(a * 25) * 80.0, Math.sin(a * 25) * 80.0, w, // 120
+	Math.cos(a * 25) * 80.0, Math.sin(a * 25) * 80.0, -w,
+	Math.cos(a * 25) * 90.0, Math.sin(a * 25) * 90.0, w,
+	Math.cos(a * 25) * 90.0, Math.sin(a * 25) * 90.0, -w,
+	Math.cos(a * 26) * 90.0, Math.sin(a * 26) * 90.0, w,
+	Math.cos(a * 26) * 90.0, Math.sin(a * 26) * 90.0, -w,
+	Math.cos(a * 25) * 70.0, Math.sin(a * 25) * 70.0, w,
+	Math.cos(a * 25) * 70.0, Math.sin(a * 25) * 70.0, -w,
+	Math.cos(a * 26) * 70.0, Math.sin(a * 26) * 70.0, w,
+	Math.cos(a * 26) * 70.0, Math.sin(a * 26) * 70.0, -w,
+	Math.cos(a * 27) * 70.0, Math.sin(a * 27) * 70.0, w,
+	Math.cos(a * 27) * 70.0, Math.sin(a * 27) * 70.0, -w,
+	Math.cos(a * 27) * 80.0, Math.sin(a * 27) * 80.0, w,
+	Math.cos(a * 27) * 80.0, Math.sin(a * 27) * 80.0, -w,
+	Math.cos(a * 27) * 90.0, Math.sin(a * 27) * 90.0, w,
+	Math.cos(a * 27) * 90.0, Math.sin(a * 27) * 90.0, -w,
+	Math.cos(a * 28) * 90.0, Math.sin(a * 28) * 90.0, w,
+	Math.cos(a * 28) * 90.0, Math.sin(a * 28) * 90.0, -w,
+	Math.cos(a * 28) * 80.0, Math.sin(a * 28) * 80.0, w,
+	Math.cos(a * 28) * 80.0, Math.sin(a * 28) * 80.0, -w,
+	Math.cos(a * 29) * 80.0, Math.sin(a * 29) * 80.0, w, // 140
+	Math.cos(a * 29) * 80.0, Math.sin(a * 29) * 80.0, -w,
+	Math.cos(a * 29) * 70.0, Math.sin(a * 29) * 70.0, w,
+	Math.cos(a * 29) * 70.0, Math.sin(a * 29) * 70.0, -w,
+	Math.cos(a * 30) * 70.0, Math.sin(a * 30) * 70.0, w,
+	Math.cos(a * 30) * 70.0, Math.sin(a * 30) * 70.0, -w,
+	Math.cos(a * 30) * 80.0, Math.sin(a * 30) * 80.0, w,
+	Math.cos(a * 30) * 80.0, Math.sin(a * 30) * 80.0, -w,
+	Math.cos(a * 29) * 90.0, Math.sin(a * 29) * 90.0, w,
+	Math.cos(a * 29) * 90.0, Math.sin(a * 29) * 90.0, -w,
+	Math.cos(a * 30) * 90.0, Math.sin(a * 30) * 90.0, w,
+	Math.cos(a * 30) * 90.0, Math.sin(a * 30) * 90.0, -w,
+	Math.cos(a * 30) * 98.0, Math.sin(a * 30) * 98.0, w,
+	Math.cos(a * 30) * 98.0, Math.sin(a * 30) * 98.0, -w,
+	Math.cos(a * 31) * 98.0, Math.sin(a * 31) * 98.0, w,
+	Math.cos(a * 31) * 98.0, Math.sin(a * 31) * 98.0, -w,
+	Math.cos(a * 31) * 80.0, Math.sin(a * 31) * 80.0, w,
+	Math.cos(a * 31) * 80.0, Math.sin(a * 31) * 80.0, -w,
+	Math.cos(a * 32) * 80.0, Math.sin(a * 32) * 80.0, w,
+	Math.cos(a * 32) * 80.0, Math.sin(a * 32) * 80.0, -w,
+	Math.cos(a * 32) * 98.0, Math.sin(a * 32) * 98.0, w, // 160
+	Math.cos(a * 32) * 98.0, Math.sin(a * 32) * 98.0, -w,
+	Math.cos(a * 33) * 98.0, Math.sin(a * 33) * 98.0, w,
+	Math.cos(a * 33) * 98.0, Math.sin(a * 33) * 98.0, -w,
+	Math.cos(a * 33) * 80.0, Math.sin(a * 33) * 80.0, w,
+	Math.cos(a * 33) * 80.0, Math.sin(a * 33) * 80.0, -w,
+	Math.cos(a * 34) * 80.0, Math.sin(a * 34) * 80.0, w,
+	Math.cos(a * 34) * 80.0, Math.sin(a * 34) * 80.0, -w,
+	Math.cos(a * 34) * 98.0, Math.sin(a * 34) * 98.0, w,
+	Math.cos(a * 34) * 98.0, Math.sin(a * 34) * 98.0, -w,
+	Math.cos(a * 35) * 98.0, Math.sin(a * 35) * 98.0, w,
+	Math.cos(a * 35) * 98.0, Math.sin(a * 35) * 98.0, -w,
+	Math.cos(a * 35) * 80.0, Math.sin(a * 35) * 80.0, w,
+	Math.cos(a * 35) * 80.0, Math.sin(a * 35) * 80.0, -w,
+	Math.cos(a * 36) * 98.0, Math.sin(a * 36) * 98.0, w, //174
+	Math.cos(a * 36) * 98.0, Math.sin(a * 36) * 98.0, -w,
+];
+var revisionLogoPointsOuter = revisionLogoPointsOuterIMMUTABLE.slice(null, null);
+/*jeanine:p:i:3;p:1;a:t;x:3.75;*/
+
+
+
+var revisionLogoFacesOuterFront = [
+	0, 8, 6, 4,
+	6, 8, 10, 14,
+	12, 10, 20, 18,
+	16, 20, 22, 26,
+	24, 22, 30, 28,
+	28, 30, 32, 34,
+	34, 32, 42, 36,
+	38, 42, 44, 40,
+	40, 44, 46, 48,
+	48, 46, 54, 50,
+	52, 54, 56, 58,
+	58, 56, 62, 60,
+	60, 62, 64, 72,
+	66, 68, 76, 74,
+	70, 80, 78, 76,
+	78, 80, 82, 84,
+	84, 82, 88, 86,
+	88, 90, 94, 86,
+	90, 98, 96, 92,
+	98, 100, 102, 96,
+	100, 106, 104, 102,
+	106, 108, 110, 104,
+	106, 114, 112, 110,
+	114, 116, 118, 112,
+	116, 122, 120, 118,
+	122, 124, 128, 126,
+	124, 134, 130, 128,
+	134, 136, 138, 132,
+	140, 138, 136, 148,
+	148, 150, 144, 142,
+	152, 154, 156, 146,
+	154, 160, 158, 156,
+	160, 162, 164, 158,
+	164, 162, 168, 166,
+	168, 170, 172, 164,
+	170, 174, 2, 172,
+];
+
+
+
+
+
+
+
+
+/*jeanine:p:i:4;p:3;a:t;x:3.75;*/
+function revisionlogo(dc)
+{
+	make_quat(0.0, Math.toRadians(-90.0/*badMs/50.0*/), Math.toRadians(180.0+badMs/30.0), tmpquat);
+	rotate_batch(revisionLogoPointsOuterIMMUTABLE, revisionLogoPointsOuter, 0, 175, tmpquat);
+	var dot = face_normal_dot_rayvec(revisionLogoPointsOuter, revisionLogoFacesOuterFront, 0);
+	if (dot) {
+		project_batch_unchecked(revisionLogoPointsOuter, 0, 175);
+		var poly0 = [0, 0];
+		var poly1 = [0, 0];
+		var poly2 = [0, 0];
+		var poly3 = [0, 0];
+		var poly = [poly0, poly1, poly2, poly3];
+		dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+		for (var a = 0; a < 36 * 4; a+=4) {
+			var i = revisionLogoFacesOuterFront[a]*3;
+			poly0[0] = revisionLogoPointsOuter[i];
+			poly0[1] = revisionLogoPointsOuter[i+1];
+			i = revisionLogoFacesOuterFront[a+1]*3;
+			poly1[0] = revisionLogoPointsOuter[i];
+			poly1[1] = revisionLogoPointsOuter[i+1];
+			i = revisionLogoFacesOuterFront[a+2]*3;
+			poly2[0] = revisionLogoPointsOuter[i];
+			poly2[1] = revisionLogoPointsOuter[i+1];
+			i = revisionLogoFacesOuterFront[a+3]*3;
+			poly3[0] = revisionLogoPointsOuter[i];
+			poly3[1] = revisionLogoPointsOuter[i+1];
+			dc.fillPolygon(poly);
+		}
+	}
+}
+/*jeanine:p:i:2;p:0;a:t;x:152.00;y:-157.00;*/
 
 	function initialize()
 	{
@@ -44,6 +309,10 @@ class View extends WatchUi.View
 		backdrop = new Rez.Drawables.backdrop();
 		revision = new WatchUi.Bitmap({:rezId=>Rez.Drawables.revision,:locX=>10,:locY=>30});
 		rbbslogo = new WatchUi.Bitmap({:rezId=>Rez.Drawables.rbbslogo,:locX=>0,:locY=>0});
+		for (var a = 0; a < 175*3; a+=3) {
+			revisionLogoPointsOuterIMMUTABLE[a] *= 0.5;
+			revisionLogoPointsOuterIMMUTABLE[a+1] *= 0.5;
+		}
 	}
 
 	function timerTick() as Void
@@ -67,7 +336,7 @@ class View extends WatchUi.View
 	function onUpdate(dc)
 	{
 		count++;
-		dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+		dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
 		dc.fillRectangle(0, 0, dc.getWidth(), dc.getHeight());
 	/*
 		backdrop.draw(dc);
@@ -78,8 +347,9 @@ class View extends WatchUi.View
 		dc.fillRectangle(dc.getWidth() / 2 + Math.cos(count) * 10, dc.getHeight() / 4 + Math.sin(count) * 10, 10, 10);
 		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2, Graphics.FONT_LARGE, "Hello World" + count, Graphics.TEXT_JUSTIFY_CENTER);
 		*/
-		rbbslogo.draw(dc);
-		revision.draw(dc);
+
+		//rbbslogo.draw(dc);
+		//revision.draw(dc);
 
 /*
 		project(points, 0, target, 0);
@@ -101,9 +371,10 @@ class View extends WatchUi.View
 		dc.fillCircle(target[9], target[10], 3.0);
 */
 
+/*
 		var newpoints = points.slice(null, null);
-		quat(0.0, Math.toRadians(badMs/30.0), Math.toRadians(badMs/10.0), tmpquat);
-		turnbatch(newpoints, 0, 8, tmpquat);
+		make_quat(0.0, Math.toRadians(badMs/30.0), Math.toRadians(badMs/10.0), tmpquat);
+		rotate_batch(points, newpoints, 0, 8, tmpquat);
 		drawrect(dc, newpoints, 0, 3, 2, 1);
 		drawrect(dc, newpoints, 3, 7, 6, 2);
 		drawrect(dc, newpoints, 7, 4, 5, 6);
@@ -111,15 +382,15 @@ class View extends WatchUi.View
 		drawrect(dc, newpoints, 1, 2, 6, 5);
 		drawrect(dc, newpoints, 4, 7, 3, 0);
 
-		//dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_BLACK);
-		//dc.fillPolygon([[10, 10], [50, 50], [100, 200], [25, 180]]);
-
 		dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_BLACK);
 		for (var i = 0; i <= 21; i += 3) {
 			copyturn(points, i, target, 0, badMs / 10.0, badMs / 30.0);
 			project(target, 0, target, 0);
 			dc.fillCircle(target[0], target[1], 3.0);
 		}
+*/
+
+		revisionlogo(dc);
 	}
 
 	function drawrect(dc, points as Lang.Array<Lang.Float>, a, b, c, d)
@@ -191,35 +462,50 @@ class View extends WatchUi.View
 		}
 	}
 
-	function turnbatch(points, at, num, quat)
+	function project_batch_unchecked(points, at, numPoints)
 	{
-		var n1 = tmpquat[0] * 2.0;
-		var n2 = tmpquat[1] * 2.0;
-		var n3 = tmpquat[2] * 2.0;
-		var n4 = tmpquat[0] * n1;
-		var n5 = tmpquat[1] * n2;
-		var n6 = tmpquat[2] * n3;
-		var n7 = tmpquat[0] * n2;
-		var n8 = tmpquat[0] * n3;
-		var n9 = tmpquat[1] * n3;
-		var n10 = tmpquat[3] * n1;
-		var n11 = tmpquat[3] * n2;
-		var n12 = tmpquat[3] * n3;
-		num *= 3;
-		for (var a = at; a < at + num; a += 3) {
-			var x = (1.0 - (n5 + n6)) * points[a] + (n7 - n12) * points[a+1] + (n8 + n11) * points[a+2];
-			var y = (n7 + n12) * points[a] + (1.0 - (n4 + n6)) * points[a+1] + (n9 - n10) * points[a+2];
-			var z = (n8 - n11) * points[a] + (n9 + n10) * points[a+1] + (1.0 - (n4 + n5)) * points[a+2];
-			points[a] = x;
-			points[a+1] = y;
+		var end = at + numPoints * 3;
+		for (var a = at; a < end; a += 3) {
+			var x = 0.4999999702 * points[a+1] + 0.7140740156 * points[a] + 49.99999619;
+			var y = -1.26946485 * points[a+2] + 0.5 * points[a+1] + 50.0;
+			var z = points[a+1] + 100.0;
+			var f = 1.0 / z;
+			//points[a+0] = x * f * 240.0; //640.0;
+			points[a+0] = x * f * 300.0 - 30.0; //640.0;
+			points[a+1] = y * f * 168.0 + 36.0; //448.0;
 			points[a+2] = z;
+		}
+	}
+
+	function rotate_batch(pointsSrc, pointsDst, at, numPoints, quat)
+	{
+		var n1 = quat[0] * 2.0;
+		var n2 = quat[1] * 2.0;
+		var n3 = quat[2] * 2.0;
+		var n4 = quat[0] * n1;
+		var n5 = quat[1] * n2;
+		var n6 = quat[2] * n3;
+		var n7 = quat[0] * n2;
+		var n8 = quat[0] * n3;
+		var n9 = quat[1] * n3;
+		var n10 = quat[3] * n1;
+		var n11 = quat[3] * n2;
+		var n12 = quat[3] * n3;
+		var end = at + numPoints * 3;
+		for (var a = at; a < end; a += 3) {
+			var x = (1.0 - (n5 + n6)) * pointsSrc[a] + (n7 - n12) * pointsSrc[a+1] + (n8 + n11) * pointsSrc[a+2];
+			var y = (n7 + n12) * pointsSrc[a] + (1.0 - (n4 + n6)) * pointsSrc[a+1] + (n9 - n10) * pointsSrc[a+2];
+			var z = (n8 - n11) * pointsSrc[a] + (n9 + n10) * pointsSrc[a+1] + (1.0 - (n4 + n5)) * pointsSrc[a+2];
+			pointsDst[a] = x;
+			pointsDst[a+1] = y;
+			pointsDst[a+2] = z;
 		}
 	}
 
 	function copyturn(points, a, out, at, xang, yang)
 	{
-		//rot(p - mid, quat(0f, rad(yang), rad(xang))) + mid;
-		quat(0.0, Math.toRadians(yang), Math.toRadians(xang), tmpquat);
+		//rot(p - mid, make_quat(0f, rad(yang), rad(xang))) + mid;
+		make_quat(0.0, Math.toRadians(yang), Math.toRadians(xang), tmpquat);
 
 		var n1 = tmpquat[0] * 2.0;
 		var n2 = tmpquat[1] * 2.0;
@@ -238,7 +524,7 @@ class View extends WatchUi.View
 		out[at+2] = (n8 - n11) * points[a] + (n9 + n10) * points[a+1] + (1.0 - (n4 + n5)) * points[a+2];
 	}
 
-	function quat(pitch, roll, yaw, out)
+	function make_quat(pitch, roll, yaw, out)
 	{
 		var cy = Math.cos(yaw * .5);
 		var sy = Math.sin(yaw * .5);
@@ -251,5 +537,68 @@ class View extends WatchUi.View
 		out[0] = cy * sr * cp - sy * cr * sp; // x
 		out[1] = cy * cr * sp + sy * sr * cp; // y
 		out[2] = sy * cr * cp - cy * sr * sp; // z
+	}
+
+	function face_normal_dot_rayvec(points, faces, faceIndex)
+	{
+		var b = faces[faceIndex]*3;
+		var a = faces[faceIndex+1]*3;
+		var c = faces[faceIndex+2]*3;
+		var ax = points[a];
+		var ay = points[a+1];
+		var az = points[a+2];
+		var bmax = points[b] - ax;
+		var bmay = points[b+1] - ay;
+		var bmaz = points[b+2] - az;
+		var cmax = points[c] - ax;
+		var cmay = points[c+1] - ay;
+		var cmaz = points[c+2] - az;
+		var normx = bmay * cmaz - bmaz * cmay;
+		var normy = bmaz * cmax - bmax * cmaz;
+		var normz = bmax * cmay - bmay * cmax;
+		//var rvx = points[a] - campos[0];
+		var rvx = points[a];
+		var rvy = points[a+1] - campos[1];
+		//var rvz = points[a+2] - campos[2];
+		var rvz = points[a+2];
+
+		var dot = normx * rvx + normy * rvy + normz * rvz;
+		if (dot < 0.5) {
+			return 0;
+		}
+		// TODO: do we need it normalized? if we're not gonna shade, then no
+		var normd = Math.sqrt(normx * normx + normy * normy + normz * normz);
+		var rvd = Math.sqrt(rvx * rvx + rvy * rvy + rvz * rvz);
+		return normx / normd * rvx / rvd + normy / normd * rvy / rvd + normz / normd * rvz / rvd;
+	}
+
+	function face_normal_unnormalized(points, a, b, c, out)
+	{
+		a *= 3; b *= 3; c *= 3;
+		var ax = points[a];
+		var ay = points[a+1];
+		var az = points[a+2];
+		var bmax = points[b] - ax;
+		var bmay = points[b+1] - ay;
+		var bmaz = points[b+2] - az;
+		var cmax = points[c] - ax;
+		var cmay = points[c+1] - ay;
+		var cmaz = points[c+2] - az;
+		out[0] = bmay * cmaz - bmaz * cmay;
+		out[1] = bmaz * cmax - bmax * cmaz;
+		out[2] = bmax * cmay - bmay * cmax;
+	}
+
+	function face_rayvec_unnormalized(points, at, out)
+	{
+		at *= 3;
+		out[0] = points[at+0] - campos[0];
+		out[1] = points[at+1] - campos[1];
+		out[2] = points[at+2] - campos[2];
+	}
+
+	function dot(a, b)
+	{
+		return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 	}
 }
