@@ -38,7 +38,7 @@ class View extends WatchUi.View
 	var tmpquat = [0.0, 0.0, 0.0, 0.0];
 /*jeanine:p:i:1;p:0;a:b;y:3.00;*/
 var a = Math.toRadians(10);
-var w = 10.0;
+var w = 5.0;
 // order: point closest to camera, then furthest. see revision-breakdown.pdn
 var revisionLogoPointsOuterIMMUTABLE = [
 	Math.cos(a * 0) * 90.0, Math.sin(a * 0) * 90.0, w, // 0
@@ -262,26 +262,24 @@ var revisionLogoFacesOuterFront = [
 	170, 174, 2, 172,
 ];
 
-
-
-
-
-
-
-
+var revisionLogoFacesOuterBack = new[36*4];
 /*jeanine:p:i:4;p:3;a:t;x:3.75;*/
 function revisionlogo(dc)
 {
+	var poly0 = [0, 0];
+	var poly1 = [0, 0];
+	var poly2 = [0, 0];
+	var poly3 = [0, 0];
+	var poly = [poly0, poly1, poly2, poly3];
+
 	make_quat(0.0, Math.toRadians(-90.0/*badMs/50.0*/), Math.toRadians(180.0+badMs/30.0), tmpquat);
-	rotate_batch(revisionLogoPointsOuterIMMUTABLE, revisionLogoPointsOuter, 0, 175, tmpquat);
-	var dot = face_normal_dot_rayvec(revisionLogoPointsOuter, revisionLogoFacesOuterFront, 0);
-	if (dot) {
-		project_batch_unchecked(revisionLogoPointsOuter, 0, 175);
-		var poly0 = [0, 0];
-		var poly1 = [0, 0];
-		var poly2 = [0, 0];
-		var poly3 = [0, 0];
-		var poly = [poly0, poly1, poly2, poly3];
+	rotate_batch(revisionLogoPointsOuterIMMUTABLE, revisionLogoPointsOuter, 0, 176, tmpquat);
+	var dot_outer_front = face_normal_dot_rayvec(revisionLogoPointsOuter, revisionLogoFacesOuterFront, 0);
+	var dot_outer_back = face_normal_dot_rayvec(revisionLogoPointsOuter, revisionLogoFacesOuterBack, 0);
+
+	project_batch_unchecked(revisionLogoPointsOuter, 0, 176);
+
+	if (dot_outer_front) {
 		dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
 		for (var a = 0; a < 36 * 4; a+=4) {
 			var i = revisionLogoFacesOuterFront[a]*3;
@@ -299,8 +297,26 @@ function revisionlogo(dc)
 			dc.fillPolygon(poly);
 		}
 	}
+	if (dot_outer_back) {
+		dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+		for (var a = 0; a < 36 * 4; a+=4) {
+			var i = revisionLogoFacesOuterBack[a]*3;
+			poly0[0] = revisionLogoPointsOuter[i];
+			poly0[1] = revisionLogoPointsOuter[i+1];
+			i = revisionLogoFacesOuterBack[a+1]*3;
+			poly1[0] = revisionLogoPointsOuter[i];
+			poly1[1] = revisionLogoPointsOuter[i+1];
+			i = revisionLogoFacesOuterBack[a+2]*3;
+			poly2[0] = revisionLogoPointsOuter[i];
+			poly2[1] = revisionLogoPointsOuter[i+1];
+			i = revisionLogoFacesOuterBack[a+3]*3;
+			poly3[0] = revisionLogoPointsOuter[i];
+			poly3[1] = revisionLogoPointsOuter[i+1];
+			dc.fillPolygon(poly);
+		}
+	}
 }
-/*jeanine:p:i:2;p:0;a:t;x:152.00;y:-157.00;*/
+/*jeanine:p:i:2;p:0;a:t;x:170.00;y:-158.00;*/
 
 	function initialize()
 	{
@@ -309,9 +325,15 @@ function revisionlogo(dc)
 		backdrop = new Rez.Drawables.backdrop();
 		revision = new WatchUi.Bitmap({:rezId=>Rez.Drawables.revision,:locX=>10,:locY=>30});
 		rbbslogo = new WatchUi.Bitmap({:rezId=>Rez.Drawables.rbbslogo,:locX=>0,:locY=>0});
-		for (var a = 0; a < 175*3; a+=3) {
+		for (var a = 0; a < 176*3; a+=3) {
 			revisionLogoPointsOuterIMMUTABLE[a] *= 0.5;
 			revisionLogoPointsOuterIMMUTABLE[a+1] *= 0.5;
+		}
+		for (var a = 0; a < 36*4; a+=4) {
+			revisionLogoFacesOuterBack[a] = revisionLogoFacesOuterFront[a]+1;
+			revisionLogoFacesOuterBack[a+1] = revisionLogoFacesOuterFront[a+3]+1;
+			revisionLogoFacesOuterBack[a+2] = revisionLogoFacesOuterFront[a+2]+1;
+			revisionLogoFacesOuterBack[a+3] = revisionLogoFacesOuterFront[a+1]+1;
 		}
 	}
 
