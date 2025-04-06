@@ -41,6 +41,7 @@ var a = Math.toRadians(10);
 var w = 5.0;
 // order: point closest to camera, then furthest. see revision-breakdown.pdn
 var revisionLogoPointsOuterIMMUTABLE = [
+/*
 	Math.cos(a * 0) * 90.0, Math.sin(a * 0) * 90.0, w, // 0
 	Math.cos(a * 0) * 90.0, Math.sin(a * 0) * 90.0, -w,
 	Math.cos(a * 0) * 80.0, Math.sin(a * 0) * 80.0, w,
@@ -217,8 +218,285 @@ var revisionLogoPointsOuterIMMUTABLE = [
 	Math.cos(a * 35) * 80.0, Math.sin(a * 35) * 80.0, -w,
 	Math.cos(a * 36) * 98.0, Math.sin(a * 36) * 98.0, w, //174
 	Math.cos(a * 36) * 98.0, Math.sin(a * 36) * 98.0, -w,
+	*/
+	90,0,5,
+	90,0,-5,
+	80,0,5,
+	80,0,-5,
+	70,0,5,
+	70,0,-5,
+	68.936543,12.155372,5,
+	68.936543,12.155372,-5,
+	88.632698,15.628336,5,
+	88.632698,15.628336,-5,
+	84.572336,30.781813,5,
+	84.572336,30.781813,-5,
+	75.175410,27.361611,5,
+	75.175410,27.361611,-5,
+	65.778483,23.941410,5,
+	65.778483,23.941410,-5,
+	60.621778,35,5,
+	60.621778,35,-5,
+	69.282032,40,5,
+	69.282032,40,-5,
+	77.942286,45,5,
+	77.942286,45,-5,
+	68.944000,57.850885,5,
+	68.944000,57.850885,-5,
+	61.283555,51.423009,5,
+	61.283555,51.423009,-5,
+	53.623111,44.995133,5,
+	53.623111,44.995133,-5,
+	51.423009,61.283555,5,
+	51.423009,61.283555,-5,
+	57.850885,68.944000,5,
+	57.850885,68.944000,-5,
+	45,77.942286,5,
+	45,77.942286,-5,
+	40,69.282032,5,
+	40,69.282032,-5,
+	27.361611,75.175410,5,
+	27.361611,75.175410,-5,
+	23.941410,65.778483,5,
+	23.941410,65.778483,-5,
+	12.155372,68.936543,5,
+	12.155372,68.936543,-5,
+	30.781813,84.572336,5,
+	30.781813,84.572336,-5,
+	15.628336,88.632698,5,
+	15.628336,88.632698,-5,
+	0,90,5,
+	0,90,-5,
+	0,70,5,
+	0,70,-5,
+	-12.155372,68.936543,5,
+	-12.155372,68.936543,-5,
+	-13.891854,78.784620,5,
+	-13.891854,78.784620,-5,
+	-15.628336,88.632698,5,
+	-15.628336,88.632698,-5,
+	-30.781813,84.572336,5,
+	-30.781813,84.572336,-5,
+	-27.361611,75.175410,5,
+	-27.361611,75.175410,-5,
+	-40,69.282032,5,
+	-40,69.282032,-5,
+	-45,77.942286,5,
+	-45,77.942286,-5,
+	-57.850885,68.944000,5,
+	-57.850885,68.944000,-5,
+	-62.993186,75.072355,5,
+	-62.993186,75.072355,-5,
+	-75.072355,62.993186,5,
+	-75.072355,62.993186,-5,
+	-68.944000,57.850885,5,
+	-68.944000,57.850885,-5,
+	-51.423009,61.283555,5,
+	-51.423009,61.283555,-5,
+	-44.995133,53.623111,5,
+	-44.995133,53.623111,-5,
+	-53.623111,44.995133,5,
+	-53.623111,44.995133,-5,
+	-60.621778,35,5,
+	-60.621778,35,-5,
+	-77.942286,45,5,
+	-77.942286,45,-5,
+	-84.572336,30.781813,5,
+	-84.572336,30.781813,-5,
+	-65.778483,23.941410,5,
+	-65.778483,23.941410,-5,
+	-68.936543,12.155372,5,
+	-68.936543,12.155372,-5,
+	-88.632698,15.628336,5,
+	-88.632698,15.628336,-5,
+	-90,0,5,
+	-90,0,-5,
+	-80,0,5,
+	-80,0,-5,
+	-70,0,5,
+	-70,0,-5,
+	-78.784620,-13.891854,5,
+	-78.784620,-13.891854,-5,
+	-88.632698,-15.628336,5,
+	-88.632698,-15.628336,-5,
+	-84.572336,-30.781813,5,
+	-84.572336,-30.781813,-5,
+	-75.175410,-27.361611,5,
+	-75.175410,-27.361611,-5,
+	-69.282032,-40,5,
+	-69.282032,-40,-5,
+	-77.942286,-45,5,
+	-77.942286,-45,-5,
+	-68.944000,-57.850885,5,
+	-68.944000,-57.850885,-5,
+	-61.283555,-51.423009,5,
+	-61.283555,-51.423009,-5,
+	-51.423009,-61.283555,5,
+	-51.423009,-61.283555,-5,
+	-57.850885,-68.944000,5,
+	-57.850885,-68.944000,-5,
+	-45,-77.942286,5,
+	-45,-77.942286,-5,
+	-40,-69.282032,5,
+	-40,-69.282032,-5,
+	-27.361611,-75.175410,5,
+	-27.361611,-75.175410,-5,
+	-30.781813,-84.572336,5,
+	-30.781813,-84.572336,-5,
+	-15.628336,-88.632698,5,
+	-15.628336,-88.632698,-5,
+	-23.941410,-65.778483,5,
+	-23.941410,-65.778483,-5,
+	-12.155372,-68.936543,5,
+	-12.155372,-68.936543,-5,
+	0,-70,5,
+	0,-70,-5,
+	0,-80,5,
+	0,-80,-5,
+	0,-90,5,
+	0,-90,-5,
+	15.628336,-88.632698,5,
+	15.628336,-88.632698,-5,
+	13.891854,-78.784620,5,
+	13.891854,-78.784620,-5,
+	27.361611,-75.175410,5,
+	27.361611,-75.175410,-5,
+	23.941410,-65.778483,5,
+	23.941410,-65.778483,-5,
+	35,-60.621778,5,
+	35,-60.621778,-5,
+	40,-69.282032,5,
+	40,-69.282032,-5,
+	30.781813,-84.572336,5,
+	30.781813,-84.572336,-5,
+	45,-77.942286,5,
+	45,-77.942286,-5,
+	49,-84.870490,5,
+	49,-84.870490,-5,
+	62.993186,-75.072355,5,
+	62.993186,-75.072355,-5,
+	51.423009,-61.283555,5,
+	51.423009,-61.283555,-5,
+	61.283555,-51.423009,5,
+	61.283555,-51.423009,-5,
+	75.072355,-62.993186,5,
+	75.072355,-62.993186,-5,
+	84.870490,-49,5,
+	84.870490,-49,-5,
+	69.282032,-40,5,
+	69.282032,-40,-5,
+	75.175410,-27.361611,5,
+	75.175410,-27.361611,-5,
+	92.089877,-33.517974,5,
+	92.089877,-33.517974,-5,
+	96.511160,-17.017521,5,
+	96.511160,-17.017521,-5,
+	78.784620,-13.891854,5,
+	78.784620,-13.891854,-5,
+	98,0,5,
+	98,0,-5,
 ];
 var revisionLogoPointsOuter = revisionLogoPointsOuterIMMUTABLE.slice(null, null);
+
+var revisionLogoPointsMiddleIMMUTABLE = [
+	Math.cos(a * 1) * 40.0, Math.sin(a * 1) * 40.0, w, // 0
+	Math.cos(a * 1) * 40.0, Math.sin(a * 1) * 40.0, -w,
+	Math.cos(a * 1) * 56.0, Math.sin(a * 1) * 56.0, w,
+	Math.cos(a * 1) * 56.0, Math.sin(a * 1) * 56.0, -w,
+	Math.cos(a * 3) * 56.0, Math.sin(a * 3) * 56.0, w,
+	Math.cos(a * 3) * 56.0, Math.sin(a * 3) * 56.0, -w,
+	Math.cos(a * 3) * 40.0, Math.sin(a * 3) * 40.0, w,
+	Math.cos(a * 3) * 40.0, Math.sin(a * 3) * 40.0, -w,
+	Math.cos(a * 3) * 30.0, Math.sin(a * 3) * 30.0, w,
+	Math.cos(a * 3) * 30.0, Math.sin(a * 3) * 30.0, -w,
+	Math.cos(a * 5) * 30.0, Math.sin(a * 5) * 30.0, w,
+	Math.cos(a * 5) * 30.0, Math.sin(a * 5) * 30.0, -w,
+	Math.cos(a * 5) * 56.0, Math.sin(a * 5) * 56.0, w,
+	Math.cos(a * 5) * 56.0, Math.sin(a * 5) * 56.0, -w,
+	Math.cos(a * 7) * 56.0, Math.sin(a * 7) * 56.0, w,
+	Math.cos(a * 7) * 56.0, Math.sin(a * 7) * 56.0, -w,
+	Math.cos(a * 7) * 40.0, Math.sin(a * 7) * 40.0, w,
+	Math.cos(a * 7) * 40.0, Math.sin(a * 7) * 40.0, -w,
+	Math.cos(a * 9) * 40.0, Math.sin(a * 9) * 40.0, w,
+	Math.cos(a * 9) * 40.0, Math.sin(a * 9) * 40.0, -w,
+	Math.cos(a * 9) * 50.0, Math.sin(a * 9) * 50.0, w, // 20
+	Math.cos(a * 9) * 50.0, Math.sin(a * 9) * 50.0, -w,
+	Math.cos(a * 9) * 56.0, Math.sin(a * 9) * 56.0, w,
+	Math.cos(a * 9) * 56.0, Math.sin(a * 9) * 56.0, -w,
+	Math.cos(a * 11) * 56.0, Math.sin(a * 11) * 56.0, w,
+	Math.cos(a * 11) * 56.0, Math.sin(a * 11) * 56.0, -w,
+	Math.cos(a * 11) * 50.0, Math.sin(a * 11) * 50.0, w,
+	Math.cos(a * 11) * 50.0, Math.sin(a * 11) * 50.0, -w,
+	Math.cos(a * 13) * 50.0, Math.sin(a * 13) * 50.0, w,
+	Math.cos(a * 13) * 50.0, Math.sin(a * 13) * 50.0, -w,
+	Math.cos(a * 13) * 56.0, Math.sin(a * 13) * 56.0, w,
+	Math.cos(a * 13) * 56.0, Math.sin(a * 13) * 56.0, -w,
+	Math.cos(a * 15) * 56.0, Math.sin(a * 15) * 56.0, w,
+	Math.cos(a * 15) * 56.0, Math.sin(a * 15) * 56.0, -w,
+	Math.cos(a * 15) * 50.0, Math.sin(a * 15) * 50.0, w,
+	Math.cos(a * 15) * 50.0, Math.sin(a * 15) * 50.0, -w,
+	Math.cos(a * 17) * 50.0, Math.sin(a * 17) * 50.0, w,
+	Math.cos(a * 17) * 50.0, Math.sin(a * 17) * 50.0, -w,
+	Math.cos(a * 17) * 56.0, Math.sin(a * 17) * 56.0, w,
+	Math.cos(a * 17) * 56.0, Math.sin(a * 17) * 56.0, -w,
+	Math.cos(a * 19) * 56.0, Math.sin(a * 19) * 56.0, w, // 40
+	Math.cos(a * 19) * 56.0, Math.sin(a * 19) * 56.0, -w,
+	Math.cos(a * 19) * 40.0, Math.sin(a * 19) * 40.0, w,
+	Math.cos(a * 19) * 40.0, Math.sin(a * 19) * 40.0, -w,
+	Math.cos(a * 17) * 40.0, Math.sin(a * 17) * 40.0, w,
+	Math.cos(a * 17) * 40.0, Math.sin(a * 17) * 40.0, -w,
+	Math.cos(a * 19) * 30.0, Math.sin(a * 19) * 30.0, w,
+	Math.cos(a * 19) * 30.0, Math.sin(a * 19) * 30.0, -w,
+	Math.cos(a * 21) * 30.0, Math.sin(a * 21) * 30.0, w,
+	Math.cos(a * 21) * 30.0, Math.sin(a * 21) * 30.0, -w,
+	Math.cos(a * 21) * 40.0, Math.sin(a * 21) * 40.0, w,
+	Math.cos(a * 21) * 40.0, Math.sin(a * 21) * 40.0, -w,
+	Math.cos(a * 21) * 56.0, Math.sin(a * 21) * 56.0, w,
+	Math.cos(a * 21) * 56.0, Math.sin(a * 21) * 56.0, -w,
+	Math.cos(a * 23) * 56.0, Math.sin(a * 23) * 56.0, w,
+	Math.cos(a * 23) * 56.0, Math.sin(a * 23) * 56.0, -w,
+	Math.cos(a * 23) * 50.0, Math.sin(a * 23) * 50.0, w,
+	Math.cos(a * 23) * 50.0, Math.sin(a * 23) * 50.0, -w,
+	Math.cos(a * 23) * 40.0, Math.sin(a * 23) * 40.0, w,
+	Math.cos(a * 23) * 40.0, Math.sin(a * 23) * 40.0, -w,
+	Math.cos(a * 25) * 40.0, Math.sin(a * 25) * 40.0, w, // 60
+	Math.cos(a * 25) * 40.0, Math.sin(a * 25) * 40.0, -w,
+	Math.cos(a * 25) * 50.0, Math.sin(a * 25) * 50.0, w,
+	Math.cos(a * 25) * 50.0, Math.sin(a * 25) * 50.0, -w,
+	Math.cos(a * 25) * 56.0, Math.sin(a * 25) * 56.0, w,
+	Math.cos(a * 25) * 56.0, Math.sin(a * 25) * 56.0, -w,
+	Math.cos(a * 27) * 56.0, Math.sin(a * 27) * 56.0, w,
+	Math.cos(a * 27) * 56.0, Math.sin(a * 27) * 56.0, -w,
+	Math.cos(a * 27) * 40.0, Math.sin(a * 27) * 40.0, w,
+	Math.cos(a * 27) * 40.0, Math.sin(a * 27) * 40.0, -w,
+	Math.cos(a * 27) * 30.0, Math.sin(a * 27) * 30.0, w,
+	Math.cos(a * 27) * 30.0, Math.sin(a * 27) * 30.0, -w,
+	Math.cos(a * 29) * 30.0, Math.sin(a * 29) * 30.0, w,
+	Math.cos(a * 29) * 30.0, Math.sin(a * 29) * 30.0, -w,
+	Math.cos(a * 29) * 56.0, Math.sin(a * 29) * 56.0, w,
+	Math.cos(a * 29) * 56.0, Math.sin(a * 29) * 56.0, -w,
+	Math.cos(a * 31) * 56.0, Math.sin(a * 31) * 56.0, w,
+	Math.cos(a * 31) * 56.0, Math.sin(a * 31) * 56.0, -w,
+	Math.cos(a * 31) * 40.0, Math.sin(a * 31) * 40.0, w,
+	Math.cos(a * 31) * 40.0, Math.sin(a * 31) * 40.0, -w,
+	Math.cos(a * 31) * 30.0, Math.sin(a * 31) * 30.0, w, // 80
+	Math.cos(a * 31) * 30.0, Math.sin(a * 31) * 30.0, -w,
+	Math.cos(a * 33) * 40.0, Math.sin(a * 33) * 40.0, w,
+	Math.cos(a * 33) * 40.0, Math.sin(a * 33) * 40.0, -w,
+	Math.cos(a * 33) * 50.0, Math.sin(a * 33) * 50.0, w,
+	Math.cos(a * 33) * 50.0, Math.sin(a * 33) * 50.0, -w,
+	Math.cos(a * 33) * 56.0, Math.sin(a * 33) * 56.0, w,
+	Math.cos(a * 33) * 56.0, Math.sin(a * 33) * 56.0, -w,
+	Math.cos(a * 35) * 56.0, Math.sin(a * 35) * 56.0, w,
+	Math.cos(a * 35) * 56.0, Math.sin(a * 35) * 56.0, -w,
+	Math.cos(a * 35) * 50.0, Math.sin(a * 35) * 50.0, w,
+	Math.cos(a * 35) * 50.0, Math.sin(a * 35) * 50.0, -w,
+	Math.cos(a * 35) * 40.0, Math.sin(a * 35) * 40.0, w, // 92
+	Math.cos(a * 35) * 40.0, Math.sin(a * 35) * 40.0, -w,
+	Math.cos(a * 7) * 30.0, Math.sin(a * 7) * 30.0, w, // 94
+	Math.cos(a * 7) * 30.0, Math.sin(a * 7) * 30.0, -w,
+];
+var revisionLogoPointsMiddle = revisionLogoPointsMiddleIMMUTABLE.slice(null, null);
 /*jeanine:p:i:3;p:1;a:t;x:3.75;*/
 
 
@@ -261,8 +539,29 @@ var revisionLogoFacesOuterFront = [
 	168, 170, 172, 164,
 	170, 174, 2, 172,
 ];
-
 var revisionLogoFacesOuterBack = new[36*4];
+
+var revisionLogoFacesMiddleFront = [
+	0, 2, 4, 6,
+	8, 4, 12, 10,
+	10, 12, 14, 94,
+	16, 14, 22, 18,
+	20, 22, 24, 26,
+	26, 24, 30, 28,
+	28, 30, 32, 34,
+	34, 32, 38, 36,
+	44, 38, 40, 42,
+	46, 40, 52, 48,
+	50, 52, 54, 58,
+	56, 54, 64, 62,
+	60, 64, 66, 68,
+	70, 66, 74, 72,
+	72, 74, 76, 80,
+	78, 76, 86, 82,
+	84, 86, 88, 90,
+	92, 88, 2, 0,
+];
+var revisionLogoFacesMiddleBack = new [18*4];
 /*jeanine:p:i:4;p:3;a:t;x:3.75;*/
 function revisionlogo(dc)
 {
@@ -271,15 +570,16 @@ function revisionlogo(dc)
 	var poly2 = [0, 0];
 	var poly3 = [0, 0];
 	var poly = [poly0, poly1, poly2, poly3];
+	var dot_front, dot_back;
 
 	make_quat(0.0, Math.toRadians(-90.0/*badMs/50.0*/), Math.toRadians(180.0+badMs/30.0), tmpquat);
 	rotate_batch(revisionLogoPointsOuterIMMUTABLE, revisionLogoPointsOuter, 0, 176, tmpquat);
-	var dot_outer_front = face_normal_dot_rayvec(revisionLogoPointsOuter, revisionLogoFacesOuterFront, 0);
-	var dot_outer_back = face_normal_dot_rayvec(revisionLogoPointsOuter, revisionLogoFacesOuterBack, 0);
+	dot_front = face_normal_dot_rayvec(revisionLogoPointsOuter, revisionLogoFacesOuterFront, 0);
+	dot_back = face_normal_dot_rayvec(revisionLogoPointsOuter, revisionLogoFacesOuterBack, 0);
 
 	project_batch_unchecked(revisionLogoPointsOuter, 0, 176);
 
-	if (dot_outer_front) {
+	if (dot_front) {
 		dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
 		for (var a = 0; a < 36 * 4; a+=4) {
 			var i = revisionLogoFacesOuterFront[a]*3;
@@ -297,7 +597,7 @@ function revisionlogo(dc)
 			dc.fillPolygon(poly);
 		}
 	}
-	if (dot_outer_back) {
+	if (dot_back) {
 		dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
 		for (var a = 0; a < 36 * 4; a+=4) {
 			var i = revisionLogoFacesOuterBack[a]*3;
@@ -315,6 +615,49 @@ function revisionlogo(dc)
 			dc.fillPolygon(poly);
 		}
 	}
+
+	rotate_batch(revisionLogoPointsMiddleIMMUTABLE, revisionLogoPointsMiddle, 0, 96, tmpquat);
+	dot_front  = face_normal_dot_rayvec(revisionLogoPointsMiddle, revisionLogoFacesMiddleFront, 0);
+	dot_back = face_normal_dot_rayvec(revisionLogoPointsMiddle, revisionLogoFacesMiddleBack, 0);
+
+	project_batch_unchecked(revisionLogoPointsMiddle, 0, 96);
+
+	if (dot_front) {
+		dc.setColor(Graphics.COLOR_PURPLE, Graphics.COLOR_BLACK);
+		for (var a = 0; a < 18 * 4; a+=4) {
+			var i = revisionLogoFacesMiddleFront[a]*3;
+			poly0[0] = revisionLogoPointsMiddle[i];
+			poly0[1] = revisionLogoPointsMiddle[i+1];
+			i = revisionLogoFacesMiddleFront[a+1]*3;
+			poly1[0] = revisionLogoPointsMiddle[i];
+			poly1[1] = revisionLogoPointsMiddle[i+1];
+			i = revisionLogoFacesMiddleFront[a+2]*3;
+			poly2[0] = revisionLogoPointsMiddle[i];
+			poly2[1] = revisionLogoPointsMiddle[i+1];
+			i = revisionLogoFacesMiddleFront[a+3]*3;
+			poly3[0] = revisionLogoPointsMiddle[i];
+			poly3[1] = revisionLogoPointsMiddle[i+1];
+			dc.fillPolygon(poly);
+		}
+	}
+	if (dot_back) {
+		dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_BLACK);
+		for (var a = 0; a < 18 * 4; a+=4) {
+			var i = revisionLogoFacesMiddleBack[a]*3;
+			poly0[0] = revisionLogoPointsMiddle[i];
+			poly0[1] = revisionLogoPointsMiddle[i+1];
+			i = revisionLogoFacesMiddleBack[a+1]*3;
+			poly1[0] = revisionLogoPointsMiddle[i];
+			poly1[1] = revisionLogoPointsMiddle[i+1];
+			i = revisionLogoFacesMiddleBack[a+2]*3;
+			poly2[0] = revisionLogoPointsMiddle[i];
+			poly2[1] = revisionLogoPointsMiddle[i+1];
+			i = revisionLogoFacesMiddleBack[a+3]*3;
+			poly3[0] = revisionLogoPointsMiddle[i];
+			poly3[1] = revisionLogoPointsMiddle[i+1];
+			dc.fillPolygon(poly);
+		}
+	}
 }
 /*jeanine:p:i:2;p:0;a:t;x:170.00;y:-158.00;*/
 
@@ -329,11 +672,21 @@ function revisionlogo(dc)
 			revisionLogoPointsOuterIMMUTABLE[a] *= 0.5;
 			revisionLogoPointsOuterIMMUTABLE[a+1] *= 0.5;
 		}
+		for (var a = 0; a < 96*3; a+=3) {
+			revisionLogoPointsMiddleIMMUTABLE[a] *= 0.5;
+			revisionLogoPointsMiddleIMMUTABLE[a+1] *= 0.5;
+		}
 		for (var a = 0; a < 36*4; a+=4) {
 			revisionLogoFacesOuterBack[a] = revisionLogoFacesOuterFront[a]+1;
 			revisionLogoFacesOuterBack[a+1] = revisionLogoFacesOuterFront[a+3]+1;
 			revisionLogoFacesOuterBack[a+2] = revisionLogoFacesOuterFront[a+2]+1;
 			revisionLogoFacesOuterBack[a+3] = revisionLogoFacesOuterFront[a+1]+1;
+		}
+		for (var a = 0; a < 18*4; a+=4) {
+			revisionLogoFacesMiddleBack[a] = revisionLogoFacesMiddleFront[a]+1;
+			revisionLogoFacesMiddleBack[a+1] = revisionLogoFacesMiddleFront[a+3]+1;
+			revisionLogoFacesMiddleBack[a+2] = revisionLogoFacesMiddleFront[a+2]+1;
+			revisionLogoFacesMiddleBack[a+3] = revisionLogoFacesMiddleFront[a+1]+1;
 		}
 	}
 
