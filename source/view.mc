@@ -961,6 +961,7 @@ function revisionlogo(dc)
 			drawListEntry.calcDistanceToCamera();
 		}
 	}
+	/*
 	for (var a = 0; a < 18*8; a+=8) {
 		var dot = face_normal_dot_rayvec(revisionLogoPointsMiddle, revisionLogoFacesMiddleLR, a);
 		if (dot != 0) {
@@ -997,6 +998,7 @@ function revisionlogo(dc)
 			drawListEntry.calcDistanceToCamera();
 		}
 	}
+	*/
 	project_batch_unchecked(revisionLogoPointsMiddle, 0, 96);
 
 	// inner
@@ -1028,6 +1030,7 @@ function revisionlogo(dc)
 			drawListEntry.calcDistanceToCamera();
 		}
 	}
+	/*
 	for (var a = 0; a < 12*8; a+=8) {
 		var dot = face_normal_dot_rayvec(revisionLogoPointsInner, revisionLogoFacesInnerLR, a);
 		if (dot != 0) {
@@ -1064,6 +1067,7 @@ function revisionlogo(dc)
 			drawListEntry.calcDistanceToCamera();
 		}
 	}
+	*/
 	project_batch_unchecked(revisionLogoPointsInner, 0, 52);
 
 	//
@@ -1144,7 +1148,7 @@ function revisionlogo(dc)
 	function onUpdate(dc)
 	{
 		count++;
-		dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+		dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
 		dc.fillRectangle(0, 0, dc.getWidth(), dc.getHeight());
 	/*
 		backdrop.draw(dc);
@@ -1179,7 +1183,7 @@ function revisionlogo(dc)
 		dc.fillCircle(target[9], target[10], 3.0);
 */
 
-/*
+	if (badMs < 5000) {
 		var newpoints = points.slice(null, null);
 		make_quat(0.0, Math.toRadians(badMs/30.0), Math.toRadians(badMs/10.0), tmpquat);
 		rotate_batch(points, newpoints, 0, 8, tmpquat);
@@ -1196,9 +1200,9 @@ function revisionlogo(dc)
 			project(target, 0, target, 0);
 			dc.fillCircle(target[0], target[1], 3.0);
 		}
-*/
-
+	} else {
 		revisionlogo(dc);
+	}
 	}
 
 	function drawrect(dc, points as Lang.Array<Lang.Float>, a, b, c, d)
@@ -1238,7 +1242,7 @@ function revisionlogo(dc)
 				if (col > 1.0) {
 					col = 1.0;
 				}
-				dc.setColor((0.3 + 0.7 * col) * 0xFF0000, Graphics.COLOR_BLACK);
+				dc.setColor(((0.3 + 0.7 * col) * 0xFF).toNumber() << 16, Graphics.COLOR_BLACK);
 				dc.fillPolygon([[target[0], target[1]], [target[3], target[4]], [target[6], target[7]], [target[9], target[10]]]);
 			}
 		}
