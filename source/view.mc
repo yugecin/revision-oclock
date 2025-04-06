@@ -497,6 +497,62 @@ var revisionLogoPointsMiddleIMMUTABLE = [
 	Math.cos(a * 7) * 30.0, Math.sin(a * 7) * 30.0, -w,
 ];
 var revisionLogoPointsMiddle = revisionLogoPointsMiddleIMMUTABLE.slice(null, null);
+
+var revisionLogoPointsInnerIMMUTABLE = [
+	Math.cos(a * 1) * 16.0, Math.sin(a * 1) * 16.0, w, // 0
+	Math.cos(a * 1) * 16.0, Math.sin(a * 1) * 16.0, -w,
+	Math.cos(a * 1) * 7.0, Math.sin(a * 1) * 7.0, w,
+	Math.cos(a * 1) * 7.0, Math.sin(a * 1) * 7.0, -w,
+	Math.cos(a * 4) * 7.0, Math.sin(a * 4) * 7.0, w,
+	Math.cos(a * 4) * 7.0, Math.sin(a * 4) * 7.0, -w,
+	Math.cos(a * 4) * 16.0, Math.sin(a * 4) * 16.0, w,
+	Math.cos(a * 4) * 16.0, Math.sin(a * 4) * 16.0, -w,
+	Math.cos(a * 7) * 16.0, Math.sin(a * 7) * 16.0, w,
+	Math.cos(a * 7) * 16.0, Math.sin(a * 7) * 16.0, -w,
+	Math.cos(a * 7) * 7.0, Math.sin(a * 7) * 7.0, w,
+	Math.cos(a * 7) * 7.0, Math.sin(a * 7) * 7.0, -w,
+	Math.cos(a * 10) * 7.0, Math.sin(a * 10) * 7.0, w,
+	Math.cos(a * 10) * 7.0, Math.sin(a * 10) * 7.0, -w,
+	Math.cos(a * 10) * 16.0, Math.sin(a * 10) * 16.0, w,
+	Math.cos(a * 10) * 16.0, Math.sin(a * 10) * 16.0, -w,
+	Math.cos(a * 10) * 28.0, Math.sin(a * 10) * 28.0, w,
+	Math.cos(a * 10) * 28.0, Math.sin(a * 10) * 28.0, -w,
+	Math.cos(a * 13) * 28.0, Math.sin(a * 13) * 28.0, w,
+	Math.cos(a * 13) * 28.0, Math.sin(a * 13) * 28.0, -w,
+	Math.cos(a * 13) * 7.0, Math.sin(a * 13) * 7.0, w, // 20
+	Math.cos(a * 13) * 7.0, Math.sin(a * 13) * 7.0, -w,
+	Math.cos(a * 16) * 28.0, Math.sin(a * 16) * 28.0, w,
+	Math.cos(a * 16) * 28.0, Math.sin(a * 16) * 28.0, -w,
+	Math.cos(a * 16) * 16.0, Math.sin(a * 16) * 16.0, w,
+	Math.cos(a * 16) * 16.0, Math.sin(a * 16) * 16.0, -w,
+	Math.cos(a * 16) * 7.0, Math.sin(a * 16) * 7.0, w,
+	Math.cos(a * 16) * 7.0, Math.sin(a * 16) * 7.0, -w,
+	Math.cos(a * 19) * 7.0, Math.sin(a * 19) * 7.0, w,
+	Math.cos(a * 19) * 7.0, Math.sin(a * 19) * 7.0, -w,
+	Math.cos(a * 19) * 16.0, Math.sin(a * 19) * 16.0, w,
+	Math.cos(a * 19) * 16.0, Math.sin(a * 19) * 16.0, -w,
+	Math.cos(a * 22) * 16.0, Math.sin(a * 22) * 16.0, w,
+	Math.cos(a * 22) * 16.0, Math.sin(a * 22) * 16.0, -w,
+	Math.cos(a * 22) * 7.0, Math.sin(a * 22) * 7.0, w,
+	Math.cos(a * 22) * 7.0, Math.sin(a * 22) * 7.0, -w,
+	Math.cos(a * 25) * 7.0, Math.sin(a * 25) * 7.0, w,
+	Math.cos(a * 25) * 7.0, Math.sin(a * 25) * 7.0, -w,
+	Math.cos(a * 25) * 16.0, Math.sin(a * 25) * 16.0, w,
+	Math.cos(a * 25) * 16.0, Math.sin(a * 25) * 16.0, -w,
+	Math.cos(a * 28) * 16.0, Math.sin(a * 28) * 16.0, w, // 40
+	Math.cos(a * 28) * 16.0, Math.sin(a * 28) * 16.0, -w,
+	Math.cos(a * 28) * 7.0, Math.sin(a * 28) * 7.0, w,
+	Math.cos(a * 28) * 7.0, Math.sin(a * 28) * 7.0, -w,
+	Math.cos(a * 31) * 7.0, Math.sin(a * 31) * 7.0, w,
+	Math.cos(a * 31) * 7.0, Math.sin(a * 31) * 7.0, -w,
+	Math.cos(a * 31) * 16.0, Math.sin(a * 31) * 16.0, w,
+	Math.cos(a * 31) * 16.0, Math.sin(a * 31) * 16.0, -w,
+	Math.cos(a * 34) * 16.0, Math.sin(a * 34) * 16.0, w,
+	Math.cos(a * 34) * 16.0, Math.sin(a * 34) * 16.0, -w,
+	Math.cos(a * 34) * 7.0, Math.sin(a * 34) * 7.0, w, // 50
+	Math.cos(a * 34) * 7.0, Math.sin(a * 34) * 7.0, -w,
+];
+var revisionLogoPointsInner = revisionLogoPointsInnerIMMUTABLE.slice(null, null);
 /*jeanine:p:i:3;p:1;a:t;x:3.75;*/
 
 
@@ -562,6 +618,22 @@ var revisionLogoFacesMiddleFront = [
 	92, 88, 2, 0,
 ];
 var revisionLogoFacesMiddleBack = new [18*4];
+
+var revisionLogoFacesInnerFront = [
+	2, 0, 6, 4,
+	4, 6, 8, 10,
+	10, 8, 14, 12,
+	12, 16, 18, 20,
+	20, 18, 22, 26,
+	26, 24, 30, 28,
+	28, 30, 32, 34,
+	34, 32, 38, 36,
+	36, 38, 40, 42,
+	42, 40, 46, 44,
+	44, 46, 48, 50,
+	50, 48, 0, 2,
+];
+var revisionLogoFacesInnerBack = new [12*4];
 /*jeanine:p:i:4;p:3;a:t;x:3.75;*/
 function revisionlogo(dc)
 {
@@ -658,6 +730,49 @@ function revisionlogo(dc)
 			dc.fillPolygon(poly);
 		}
 	}
+
+	rotate_batch(revisionLogoPointsInnerIMMUTABLE, revisionLogoPointsInner, 0, 52, tmpquat);
+	dot_front  = face_normal_dot_rayvec(revisionLogoPointsInner, revisionLogoFacesInnerFront, 0);
+	dot_back = face_normal_dot_rayvec(revisionLogoPointsInner, revisionLogoFacesInnerBack, 0);
+
+	project_batch_unchecked(revisionLogoPointsInner, 0, 52);
+
+	if (dot_front) {
+		dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_BLACK);
+		for (var a = 0; a < 12 * 4; a+=4) {
+			var i = revisionLogoFacesInnerFront[a]*3;
+			poly0[0] = revisionLogoPointsInner[i];
+			poly0[1] = revisionLogoPointsInner[i+1];
+			i = revisionLogoFacesInnerFront[a+1]*3;
+			poly1[0] = revisionLogoPointsInner[i];
+			poly1[1] = revisionLogoPointsInner[i+1];
+			i = revisionLogoFacesInnerFront[a+2]*3;
+			poly2[0] = revisionLogoPointsInner[i];
+			poly2[1] = revisionLogoPointsInner[i+1];
+			i = revisionLogoFacesInnerFront[a+3]*3;
+			poly3[0] = revisionLogoPointsInner[i];
+			poly3[1] = revisionLogoPointsInner[i+1];
+			dc.fillPolygon(poly);
+		}
+	}
+	if (dot_back) {
+		dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_BLACK);
+		for (var a = 0; a < 12 * 4; a+=4) {
+			var i = revisionLogoFacesInnerBack[a]*3;
+			poly0[0] = revisionLogoPointsInner[i];
+			poly0[1] = revisionLogoPointsInner[i+1];
+			i = revisionLogoFacesInnerBack[a+1]*3;
+			poly1[0] = revisionLogoPointsInner[i];
+			poly1[1] = revisionLogoPointsInner[i+1];
+			i = revisionLogoFacesInnerBack[a+2]*3;
+			poly2[0] = revisionLogoPointsInner[i];
+			poly2[1] = revisionLogoPointsInner[i+1];
+			i = revisionLogoFacesInnerBack[a+3]*3;
+			poly3[0] = revisionLogoPointsInner[i];
+			poly3[1] = revisionLogoPointsInner[i+1];
+			dc.fillPolygon(poly);
+		}
+	}
 }
 /*jeanine:p:i:2;p:0;a:t;x:170.00;y:-158.00;*/
 
@@ -676,6 +791,10 @@ function revisionlogo(dc)
 			revisionLogoPointsMiddleIMMUTABLE[a] *= 0.5;
 			revisionLogoPointsMiddleIMMUTABLE[a+1] *= 0.5;
 		}
+		for (var a = 0; a < 52*3; a+=3) {
+			revisionLogoPointsInnerIMMUTABLE[a] *= 0.5;
+			revisionLogoPointsInnerIMMUTABLE[a+1] *= 0.5;
+		}
 		for (var a = 0; a < 36*4; a+=4) {
 			revisionLogoFacesOuterBack[a] = revisionLogoFacesOuterFront[a]+1;
 			revisionLogoFacesOuterBack[a+1] = revisionLogoFacesOuterFront[a+3]+1;
@@ -687,6 +806,12 @@ function revisionlogo(dc)
 			revisionLogoFacesMiddleBack[a+1] = revisionLogoFacesMiddleFront[a+3]+1;
 			revisionLogoFacesMiddleBack[a+2] = revisionLogoFacesMiddleFront[a+2]+1;
 			revisionLogoFacesMiddleBack[a+3] = revisionLogoFacesMiddleFront[a+1]+1;
+		}
+		for (var a = 0; a < 12*4; a+=4) {
+			revisionLogoFacesInnerBack[a] = revisionLogoFacesInnerFront[a]+1;
+			revisionLogoFacesInnerBack[a+1] = revisionLogoFacesInnerFront[a+3]+1;
+			revisionLogoFacesInnerBack[a+2] = revisionLogoFacesInnerFront[a+2]+1;
+			revisionLogoFacesInnerBack[a+3] = revisionLogoFacesInnerFront[a+1]+1;
 		}
 	}
 
