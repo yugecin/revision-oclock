@@ -33,7 +33,7 @@ class View extends WatchUi.View
 		10.0, -10.0, -10.0,
 		10.0, -10.0, 10.0
 	];
-	var campos = [0.0, -100.0, 0.0];
+	const campos_y = -100.0;
 	var target = [0.0, 0.0, 0.0, 	0.0, 0.0, 0.0,	0.0, 0.0, 0.0,	0.0, 0.0, 0.0];
 	var tmpquat = [0.0, 0.0, 0.0, 0.0];
 /*jeanine:p:i:1;p:0;a:b;y:3.00;*/
@@ -786,7 +786,66 @@ var revisionLogoFacesInnerFront = [
 	50, 48, 0, 2,
 ];
 var revisionLogoFacesInnerBack = new [12*4];
+
+var revisionLogoFacesInnerLR = [
+	6, 0, 1, 7, 2, 4, 5, 3,
+	8, 6, 7, 9, 4, 10, 11, 5,
+	14, 8, 9, 15, 10, 12, 13, 11,
+	18, 16, 17, 19, 12, 20, 21, 13,
+	22, 18, 19, 23, 20, 26, 27, 21,
+	30, 24, 25, 31, 26, 28, 29, 27,
+	32, 30, 31, 33, 28, 34, 35, 29,
+	38, 32, 33, 39, 34, 36, 37, 35,
+	40, 38, 39, 41, 36, 42, 43, 37,
+	46, 40, 41, 47, 42, 44, 45, 43,
+	48, 46, 47, 49, 44, 50, 51, 45,
+	0, 48, 49, 1, 50, 2, 3, 51,
+];
+var revisionLogoFacesInnerUD = [
+	16, 14, 15, 17,
+	24, 22, 23, 25
+];
 /*jeanine:p:i:4;p:3;a:t;x:3.75;*/
+class DrawListEntry
+{
+	var fill;
+	var points;
+	var a, b, c, d;
+	var distanceToCamera;
+
+	function calcDistanceToCamera()
+	{
+		var total;
+		var x, y, z;
+		x = points[a];
+		y = points[a+1] + 100.0; //- campos_y;
+		z = points[a+2];
+		total = Math.sqrt(x * x + y * y + z * z);
+		x = points[b];
+		y = points[b+1] + 100.0; //- campos_y;
+		z = points[b+2];
+		total += Math.sqrt(x * x + y * y + z * z);
+		x = points[c];
+		y = points[c+1] + 100.0; //- campos_y;
+		z = points[c+2];
+		total += Math.sqrt(x * x + y * y + z * z);
+		x = points[d];
+		y = points[d+1] + 100.0; //- campos_y;
+		z = points[d+2];
+		total += Math.sqrt(x * x + y * y + z * z);
+		self.distanceToCamera = total / 4.0;
+	}
+}
+var revisionDrawList = new [12+12+12+2];
+var revisionDrawListCount;
+
+function initialize_revision_drawlist()
+{
+	for (var a = 0; a < 12+12+12+2; a++) {
+		revisionDrawList[a] = new DrawListEntry();
+	}
+}
+
 function revisionlogo(dc)
 {
 	var poly0 = [0, 0];
@@ -794,16 +853,16 @@ function revisionlogo(dc)
 	var poly2 = [0, 0];
 	var poly3 = [0, 0];
 	var poly = [poly0, poly1, poly2, poly3];
-	var dot_front, dot_back;
+	var dot_front;
+
+	revisionDrawListCount = 0;
 
 	make_quat(0.0, Math.toRadians(-90.0/*badMs/50.0*/), Math.toRadians(180.0+badMs/30.0), tmpquat);
+
 	rotate_batch(revisionLogoPointsOuterIMMUTABLE, revisionLogoPointsOuter, 0, 176, tmpquat);
 	dot_front = face_normal_dot_rayvec(revisionLogoPointsOuter, revisionLogoFacesOuterFront, 0);
-	dot_back = face_normal_dot_rayvec(revisionLogoPointsOuter, revisionLogoFacesOuterBack, 0);
-
 	project_batch_unchecked(revisionLogoPointsOuter, 0, 176);
-
-	if (dot_front) {
+	if (dot_front > 0) {
 		dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
 		for (var a = 0; a < 36 * 4; a+=4) {
 			var i = revisionLogoFacesOuterFront[a]*3;
@@ -820,8 +879,7 @@ function revisionlogo(dc)
 			poly3[1] = revisionLogoPointsOuter[i+1];
 			dc.fillPolygon(poly);
 		}
-	}
-	if (dot_back) {
+	} else if (dot_front < 0) {
 		dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
 		for (var a = 0; a < 36 * 4; a+=4) {
 			var i = revisionLogoFacesOuterBack[a]*3;
@@ -842,11 +900,8 @@ function revisionlogo(dc)
 
 	rotate_batch(revisionLogoPointsMiddleIMMUTABLE, revisionLogoPointsMiddle, 0, 96, tmpquat);
 	dot_front  = face_normal_dot_rayvec(revisionLogoPointsMiddle, revisionLogoFacesMiddleFront, 0);
-	dot_back = face_normal_dot_rayvec(revisionLogoPointsMiddle, revisionLogoFacesMiddleBack, 0);
-
 	project_batch_unchecked(revisionLogoPointsMiddle, 0, 96);
-
-	if (dot_front) {
+	if (dot_front > 0) {
 		dc.setColor(Graphics.COLOR_PURPLE, Graphics.COLOR_BLACK);
 		for (var a = 0; a < 18 * 4; a+=4) {
 			var i = revisionLogoFacesMiddleFront[a]*3;
@@ -863,8 +918,7 @@ function revisionlogo(dc)
 			poly3[1] = revisionLogoPointsMiddle[i+1];
 			dc.fillPolygon(poly);
 		}
-	}
-	if (dot_back) {
+	} else if (dot_front < 0) {
 		dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_BLACK);
 		for (var a = 0; a < 18 * 4; a+=4) {
 			var i = revisionLogoFacesMiddleBack[a]*3;
@@ -883,47 +937,84 @@ function revisionlogo(dc)
 		}
 	}
 
+	make_quat(0.0, Math.toRadians(badMs/50.0), Math.toRadians(180.0+badMs/30.0), tmpquat);
 	rotate_batch(revisionLogoPointsInnerIMMUTABLE, revisionLogoPointsInner, 0, 52, tmpquat);
 	dot_front  = face_normal_dot_rayvec(revisionLogoPointsInner, revisionLogoFacesInnerFront, 0);
-	dot_back = face_normal_dot_rayvec(revisionLogoPointsInner, revisionLogoFacesInnerBack, 0);
-
-	project_batch_unchecked(revisionLogoPointsInner, 0, 52);
-
-	if (dot_front) {
-		dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_BLACK);
+	if (dot_front > 0) {
 		for (var a = 0; a < 12 * 4; a+=4) {
-			var i = revisionLogoFacesInnerFront[a]*3;
-			poly0[0] = revisionLogoPointsInner[i];
-			poly0[1] = revisionLogoPointsInner[i+1];
-			i = revisionLogoFacesInnerFront[a+1]*3;
-			poly1[0] = revisionLogoPointsInner[i];
-			poly1[1] = revisionLogoPointsInner[i+1];
-			i = revisionLogoFacesInnerFront[a+2]*3;
-			poly2[0] = revisionLogoPointsInner[i];
-			poly2[1] = revisionLogoPointsInner[i+1];
-			i = revisionLogoFacesInnerFront[a+3]*3;
-			poly3[0] = revisionLogoPointsInner[i];
-			poly3[1] = revisionLogoPointsInner[i+1];
-			dc.fillPolygon(poly);
+			var drawListEntry = revisionDrawList[revisionDrawListCount];
+			revisionDrawListCount++;
+			drawListEntry.fill = Graphics.COLOR_ORANGE;
+			drawListEntry.points = revisionLogoPointsInner;
+			drawListEntry.a = revisionLogoFacesInnerFront[a]*3;
+			drawListEntry.b = revisionLogoFacesInnerFront[a+1]*3;
+			drawListEntry.c = revisionLogoFacesInnerFront[a+2]*3;
+			drawListEntry.d = revisionLogoFacesInnerFront[a+3]*3;
+			drawListEntry.calcDistanceToCamera();
+		}
+	} else if (dot_front < 0) {
+		for (var a = 0; a < 12 * 4; a+=4) {
+			var drawListEntry = revisionDrawList[revisionDrawListCount];
+			revisionDrawListCount++;
+			drawListEntry.fill = Graphics.COLOR_ORANGE;
+			drawListEntry.points = revisionLogoPointsInner;
+			drawListEntry.a = revisionLogoFacesInnerBack[a]*3;
+			drawListEntry.b = revisionLogoFacesInnerBack[a+1]*3;
+			drawListEntry.c = revisionLogoFacesInnerBack[a+2]*3;
+			drawListEntry.d = revisionLogoFacesInnerBack[a+3]*3;
+			drawListEntry.calcDistanceToCamera();
 		}
 	}
-	if (dot_back) {
-		dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_BLACK);
-		for (var a = 0; a < 12 * 4; a+=4) {
-			var i = revisionLogoFacesInnerBack[a]*3;
-			poly0[0] = revisionLogoPointsInner[i];
-			poly0[1] = revisionLogoPointsInner[i+1];
-			i = revisionLogoFacesInnerBack[a+1]*3;
-			poly1[0] = revisionLogoPointsInner[i];
-			poly1[1] = revisionLogoPointsInner[i+1];
-			i = revisionLogoFacesInnerBack[a+2]*3;
-			poly2[0] = revisionLogoPointsInner[i];
-			poly2[1] = revisionLogoPointsInner[i+1];
-			i = revisionLogoFacesInnerBack[a+3]*3;
-			poly3[0] = revisionLogoPointsInner[i];
-			poly3[1] = revisionLogoPointsInner[i+1];
-			dc.fillPolygon(poly);
+	for (var a = 0; a < 12*8; a+=8) {
+		var dot = face_normal_dot_rayvec(revisionLogoPointsInner, revisionLogoFacesInnerLR, a);
+		if (dot != 0) {
+			var drawListEntry = revisionDrawList[revisionDrawListCount];
+			revisionDrawListCount++;
+			drawListEntry.points = revisionLogoPointsInner;
+			if (dot > 0) {
+				drawListEntry.fill = Graphics.COLOR_LT_GRAY;
+				drawListEntry.a = revisionLogoFacesInnerLR[a]*3;
+				drawListEntry.b = revisionLogoFacesInnerLR[a+1]*3;
+				drawListEntry.c = revisionLogoFacesInnerLR[a+2]*3;
+				drawListEntry.d = revisionLogoFacesInnerLR[a+3]*3;
+			} else {
+				drawListEntry.fill = Graphics.COLOR_DK_GRAY;
+				drawListEntry.a = revisionLogoFacesInnerLR[a+4]*3;
+				drawListEntry.b = revisionLogoFacesInnerLR[a+5]*3;
+				drawListEntry.c = revisionLogoFacesInnerLR[a+6]*3;
+				drawListEntry.d = revisionLogoFacesInnerLR[a+7]*3;
+			}
+			drawListEntry.calcDistanceToCamera();
 		}
+	}
+	for (var a = 0; a < 2*4; a+=4) {
+		var dot = face_normal_dot_rayvec(revisionLogoPointsInner, revisionLogoFacesInnerUD, a);
+		if (dot > 0) {
+			var drawListEntry = revisionDrawList[revisionDrawListCount];
+			revisionDrawListCount++;
+			drawListEntry.points = revisionLogoPointsInner;
+			drawListEntry.fill = Graphics.COLOR_LT_GRAY;
+			drawListEntry.a = revisionLogoFacesInnerUD[a]*3;
+			drawListEntry.b = revisionLogoFacesInnerUD[a+1]*3;
+			drawListEntry.c = revisionLogoFacesInnerUD[a+2]*3;
+			drawListEntry.d = revisionLogoFacesInnerUD[a+3]*3;
+			drawListEntry.calcDistanceToCamera();
+		}
+	}
+	project_batch_unchecked(revisionLogoPointsInner, 0, 52);
+
+	for (var a = 0; a < revisionDrawListCount; a++) {
+		var drawListEntry = revisionDrawList[a];
+		poly0[0] = drawListEntry.points[drawListEntry.a];
+		poly0[1] = drawListEntry.points[drawListEntry.a+1];
+		poly1[0] = drawListEntry.points[drawListEntry.b];
+		poly1[1] = drawListEntry.points[drawListEntry.b+1];
+		poly2[0] = drawListEntry.points[drawListEntry.c];
+		poly2[1] = drawListEntry.points[drawListEntry.c+1];
+		poly3[0] = drawListEntry.points[drawListEntry.d];
+		poly3[1] = drawListEntry.points[drawListEntry.d+1];
+		dc.setColor(drawListEntry.fill, Graphics.COLOR_BLACK);
+		dc.fillPolygon(poly);
 	}
 }
 /*jeanine:p:i:2;p:0;a:t;x:170.00;y:-158.00;*/
@@ -965,6 +1056,7 @@ function revisionlogo(dc)
 			revisionLogoFacesInnerBack[a+2] = revisionLogoFacesInnerFront[a+2]+1;
 			revisionLogoFacesInnerBack[a+3] = revisionLogoFacesInnerFront[a+1]+1;
 		}
+		initialize_revision_drawlist();
 	}
 
 	function timerTick() as Void
@@ -1063,9 +1155,9 @@ function revisionlogo(dc)
 		normx /= normd;
 		normy /= normd;
 		normz /= normd;
-		var rayvecx = ax - campos[0];
-		var rayvecy = ay - campos[1];
-		var rayvecz = az - campos[2];
+		var rayvecx = ax;
+		var rayvecy = ay - campos_y;
+		var rayvecz = az;
 		var rayvecd = Math.sqrt(rayvecx * rayvecx + rayvecy * rayvecy + rayvecz * rayvecz);
 		rayvecx /= rayvecd;
 		rayvecy /= rayvecd;
@@ -1191,7 +1283,7 @@ function revisionlogo(dc)
 		out[2] = sy * cr * cp - cy * sr * sp; // z
 	}
 
-	function face_normal_dot_rayvec(points, faces, faceIndex)
+	function face_normal_dot_rayvec(points, faces, faceIndex) as Lang.Float
 	{
 		var b = faces[faceIndex]*3;
 		var a = faces[faceIndex+1]*3;
@@ -1208,15 +1300,13 @@ function revisionlogo(dc)
 		var normx = bmay * cmaz - bmaz * cmay;
 		var normy = bmaz * cmax - bmax * cmaz;
 		var normz = bmax * cmay - bmay * cmax;
-		//var rvx = points[a] - campos[0];
 		var rvx = points[a];
-		var rvy = points[a+1] - campos[1];
-		//var rvz = points[a+2] - campos[2];
+		var rvy = points[a+1] - campos_y;
 		var rvz = points[a+2];
 
 		var dot = normx * rvx + normy * rvy + normz * rvz;
-		if (dot < 0.5) {
-			return 0;
+		if (dot == 0.0) {
+			return 0.0;
 		}
 		// TODO: do we need it normalized? if we're not gonna shade, then no
 		var normd = Math.sqrt(normx * normx + normy * normy + normz * normz);
@@ -1244,9 +1334,9 @@ function revisionlogo(dc)
 	function face_rayvec_unnormalized(points, at, out)
 	{
 		at *= 3;
-		out[0] = points[at+0] - campos[0];
-		out[1] = points[at+1] - campos[1];
-		out[2] = points[at+2] - campos[2];
+		out[0] = points[at+0];
+		out[1] = points[at+1] - campos_y;
+		out[2] = points[at+2];
 	}
 
 	function dot(a, b)
