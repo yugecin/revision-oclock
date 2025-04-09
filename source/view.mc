@@ -5,6 +5,7 @@ using Toybox.Lang;
 using Toybox.Time.Gregorian;
 using Toybox.Timer;
 using Toybox.Math;
+using Toybox.Attention;
 
 class View extends WatchUi.View
 {
@@ -14,6 +15,7 @@ class View extends WatchUi.View
 	var rbbslogo;
 	var count = 0;
 	var badMs = 0;
+	var badMs2 = 0;
 	/*
 	  +4--------+7
 	 /|        /|
@@ -1472,6 +1474,17 @@ function revisionlogoflat(dc)
 var hasbm = false;
 var bm = new [20];
 
+const t = 83;
+const DS4 = 311;
+const FS4 = 370;
+const GS4 = 415;
+const AS4 = 466;
+const B_4 = 494;
+const CS5 = 554;
+const DS5 = 622;
+const FS5 = 740;
+const GS5 = 831;
+
 	function initialize()
 	{
 		View.initialize();
@@ -1489,11 +1502,244 @@ var bm = new [20];
 		WatchUi.requestUpdate();
 	}
 
+	function timerTick2() as Void
+	{
+		badMs2 += 50;
+	}
+
+const tone0C = [
+	//0C
+	new Attention.ToneProfile(FS4, t*1),
+	new Attention.ToneProfile(GS4, t*5),
+	new Attention.ToneProfile(GS4, t*14),
+	new Attention.ToneProfile(FS4, t*4),
+	new Attention.ToneProfile(DS5, t*4),
+	new Attention.ToneProfile(FS5, t*2),
+	new Attention.ToneProfile(FS5, t*2),
+	new Attention.ToneProfile(GS4, t*1),
+	new Attention.ToneProfile(AS4, t*3),
+	new Attention.ToneProfile(AS4, t*8),
+	new Attention.ToneProfile(B_4, t*8),
+	new Attention.ToneProfile(CS5, t*6),
+	new Attention.ToneProfile(DS5, t*6),
+];
+const tone0D = [
+	//0D
+	new Attention.ToneProfile(CS5, t*1),
+	new Attention.ToneProfile(DS5, t*5),
+	new Attention.ToneProfile(DS5, t*14),
+	new Attention.ToneProfile(GS4, t*4),
+	new Attention.ToneProfile(DS5, t*4),
+	new Attention.ToneProfile(FS5, t*4),
+	new Attention.ToneProfile(B_4, t*4),
+	new Attention.ToneProfile(FS4, t*1),
+	new Attention.ToneProfile(GS4, t*3),
+	new Attention.ToneProfile(GS4, t*24),
+];
+const tone0E = [
+	//0E
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(FS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(FS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(FS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(FS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+];
+const tone0F = tone0E;
+const tone11 = [
+	// 11
+	new Attention.ToneProfile(FS4, t*1),
+	new Attention.ToneProfile(GS4, t*5),
+	new Attention.ToneProfile(GS4, t*14),
+	new Attention.ToneProfile(FS4, t*4),
+	new Attention.ToneProfile(DS5, t*4),
+	new Attention.ToneProfile(FS5, t*2),
+	new Attention.ToneProfile(FS5, t*2),
+	new Attention.ToneProfile(GS4, t*1),
+	new Attention.ToneProfile(AS4, t*3),
+	new Attention.ToneProfile(B_4, t*16),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(AS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(AS4, t*2),
+	new Attention.ToneProfile(FS4, t*2),
+	new Attention.ToneProfile(DS4, t*2),
+];
+const tone12 = [
+	// 12
+	new Attention.ToneProfile(FS4, t*1),
+	new Attention.ToneProfile(GS4, t*5),
+	new Attention.ToneProfile(GS4, t*14),
+	new Attention.ToneProfile(FS4, t*4),
+	new Attention.ToneProfile(DS5, t*4),
+	new Attention.ToneProfile(FS5, t*4),
+	new Attention.ToneProfile(FS5, t*1),
+	new Attention.ToneProfile(GS5, t*3),
+	new Attention.ToneProfile(FS5, t*16),
+	new Attention.ToneProfile(GS5, t*4),
+	new Attention.ToneProfile(FS5, t*4),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(CS5, t*2),
+];
+const tone13 = [
+	// 13
+	new Attention.ToneProfile(CS5, t*1),
+	new Attention.ToneProfile(DS5, t*5),
+	new Attention.ToneProfile(DS5, t*12),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(AS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(AS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(FS5, t*16),
+	new Attention.ToneProfile(GS5, t*3),
+	new Attention.ToneProfile(FS5, t*3),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(FS5, t*3),
+	new Attention.ToneProfile(DS5, t*3),
+	new Attention.ToneProfile(CS5, t*2),
+];
+const tone14 = [
+	// 14
+	new Attention.ToneProfile(CS5, t*1),
+	new Attention.ToneProfile(DS5, t*6),
+	new Attention.ToneProfile(DS5, t*41),
+	new Attention.ToneProfile(FS5, t*1),
+	new Attention.ToneProfile(DS5, t*1),
+	new Attention.ToneProfile(CS5, t*1),
+	new Attention.ToneProfile(DS5, t*1),
+	new Attention.ToneProfile(CS5, t*1),
+	new Attention.ToneProfile(B_4, t*1),
+	new Attention.ToneProfile(AS4, t*1),
+	new Attention.ToneProfile(B_4, t*1),
+	new Attention.ToneProfile(AS4, t*1),
+	new Attention.ToneProfile(GS4, t*1),
+	new Attention.ToneProfile(AS4, t*1),
+	new Attention.ToneProfile(GS4, t*1),
+	new Attention.ToneProfile(FS4, t*1),
+	new Attention.ToneProfile(GS4, t*1),
+	new Attention.ToneProfile(FS4, t*1),
+	new Attention.ToneProfile(DS4, t*1),
+];
+const tone15 = [
+	// 15
+	new Attention.ToneProfile(DS4, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(AS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(AS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(FS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(AS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(AS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(DS4, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(AS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(AS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(FS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(AS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+	new Attention.ToneProfile(DS5, t*2),
+	new Attention.ToneProfile(GS4, t*2),
+	new Attention.ToneProfile(AS4, t*2),
+	new Attention.ToneProfile(B_4, t*2),
+];
+
+	var currentTone = 0;
+
+	function music() as Void
+	{
+		/*
+		if ((currentTone % 64) == 0) {
+			Attention.vibrate([
+				new Attention.VibeProfile(00, t*13),
+				//new Attention.VibeProfile(00, t*9),
+				new Attention.VibeProfile(25, t*3),
+				new Attention.VibeProfile(00, t*13),
+				new Attention.VibeProfile(25, t*3),
+				new Attention.VibeProfile(00, t*13),
+				new Attention.VibeProfile(25, t*3),
+				new Attention.VibeProfile(00, t*13),
+				new Attention.VibeProfile(25, t*3),
+				//new Attention.VibeProfile(00, t*4),
+			]);
+		}
+		*/
+		// tone start 4*t after vibe starts
+		if (currentTone == 4) {
+			Attention.playTone({:toneProfile=>tone0C});
+		} else if (currentTone == 68) {
+			Attention.playTone({:toneProfile=>tone0D});
+		} else if (currentTone == 132) {
+			Attention.playTone({:toneProfile=>tone0E});
+		} else if (currentTone == 196) {
+			Attention.playTone({:toneProfile=>tone0F});
+		} else if (currentTone == 260) {
+			Attention.playTone({:toneProfile=>tone11});
+		} else if (currentTone == 324) {
+			Attention.playTone({:toneProfile=>tone12});
+		} else if (currentTone == 388) {
+			Attention.playTone({:toneProfile=>tone13});
+		} else if (currentTone == 452) {
+			Attention.playTone({:toneProfile=>tone14});
+		} else if (currentTone == 516) {
+			Attention.playTone({:toneProfile=>tone15});
+		}
+		currentTone++;
+	}
+
+var epoch;
+
 	// Load your resources here
 	function onLayout(dc)
 	{
+		epoch = Time.now().value();
 		//WatchUi.animate(revision, :locX, WatchUi.ANIM_TYPE_LINEAR, 10, dc.getWidth() + 50, 10, null);
 		new Timer.Timer().start(method(:timerTick), 50, true);
+		new Timer.Timer().start(method(:timerTick2), 50, true);
+
+		new Timer.Timer().start(method(:music), t, true);
+		//Attention.playTone({:toneProfile=>tones});
 	}
 
 	function onShow()
@@ -1539,7 +1785,9 @@ var bm = new [20];
 		dc.fillCircle(target[9], target[10], 3.0);
 */
 
-		/*
+		if (badMs < 3000) {
+			rbbslogo.draw(dc);
+		} else {
 		var newpoints = points.slice(null, null);
 		make_quat(0.0, Math.toRadians(badMs/30.0), Math.toRadians(badMs/10.0), tmpquat);
 		rotate_batch(points, newpoints, 0, 8, tmpquat);
@@ -1549,23 +1797,27 @@ var bm = new [20];
 		drawrect(dc, newpoints, 4, 0, 1, 5);
 		drawrect(dc, newpoints, 1, 2, 6, 5);
 		drawrect(dc, newpoints, 4, 7, 3, 0);
-		*/
 
-		/*
-		dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_BLACK);
+		dc.setColor(Graphics.COLOR_PURPLE, Graphics.COLOR_BLACK);
 		for (var i = 0; i <= 21; i += 3) {
 			copyturn(points, i, target, 0, badMs / 10.0, badMs / 30.0);
 			project(target, 0, target, 0);
 			dc.fillCircle(target[0], target[1], 3.0);
 		}
-		*/
+		}
 
 		//revisionlogofull(dc);
-		revisionlogoflat(dc);
+		//revisionlogoflat(dc);
 
 		//var stats = System.getSystemStats();
 		//dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 20, Graphics.FONT_TINY, "used " + stats.usedMemory, Graphics.TEXT_JUSTIFY_CENTER);
 		//dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 40, Graphics.FONT_TINY, "free " + stats.freeMemory, Graphics.TEXT_JUSTIFY_CENTER);
+
+		dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
+		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 20, Graphics.FONT_XTINY, "a " + badMs, Graphics.TEXT_JUSTIFY_CENTER);
+		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 40, Graphics.FONT_XTINY, "b " + badMs2, Graphics.TEXT_JUSTIFY_CENTER);
+		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 60, Graphics.FONT_XTINY, "c " + (currentTone * t), Graphics.TEXT_JUSTIFY_CENTER);
+		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 80, Graphics.FONT_XTINY, "d " + (Time.now().value() - epoch) * 1000, Graphics.TEXT_JUSTIFY_CENTER);
 
 	/*
 		if (!hasbm) {
