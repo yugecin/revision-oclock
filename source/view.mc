@@ -15,7 +15,6 @@ class View extends WatchUi.View
 	var rbbslogo;
 	var count = 0;
 	var badMs = 0;
-	var badMs2 = 0;
 	/*
 	  +4--------+7
 	 /|        /|
@@ -1469,10 +1468,79 @@ function revisionlogoflat(dc)
 		dc.fillPolygon(poly);
 	}
 }
-/*jeanine:p:i:2;p:0;a:t;x:290.00;y:-144.00;*/
+/*jeanine:p:i:7;p:5;a:t;x:3.75;*/
+var torusPointsIMMUTABLE = new [18*9*3];
+var torusPoints = new [18*9*3];
+var torusFaceLastChange = 0;
+var torusFacePointX = 0;
+var torusFacePointY = 0;
+var torusFacePointZZ = 0;
 
-var hasbm = false;
-var bm = new [20];
+function torus_initialize()
+{
+	for (var a = 0; a < 18; a++) {
+		var angle = Math.toRadians(a * 20);
+		var x  = Math.cos(angle);
+		var z = Math.sin(angle);
+		for (var b = 0; b < 9; b++) {
+			var idx = a*9*3+b*3;
+			angle = Math.toRadians(b * 40);
+			torusPointsIMMUTABLE[idx] = (37 + 10 * Math.cos(angle)) * x;
+			torusPointsIMMUTABLE[idx+1] = 10 * Math.sin(angle);
+			torusPointsIMMUTABLE[idx+2] = (37 + 10 * Math.cos(angle)) * z;
+		}
+	}
+}
+
+function torus(dc)
+{
+	make_quat(0.0, badMs / 2000.0, badMs / 3000.0, tmpquat);
+	rotate_batch(torusPointsIMMUTABLE, torusPoints, 0, 18*9, tmpquat);
+	project_batch_unchecked(torusPoints, 0, 18*9);
+	dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+	for (var i = 0; i < 18*9*3; i += 3) {
+		dc.fillCircle(torusPoints[i], torusPoints[i+1], 1.0);
+	}
+
+	//if (badMs - torusFaceLastChange > 500) {
+		//torusFaceLastChange = badMs;
+		//torusFacePointA = (torusFacePointA+1) % (18*9);
+		torusFacePointY++;
+		if (torusFacePointY == 9) {
+			torusFacePointY = 0;
+			torusFacePointX = (torusFacePointX + 1) % 18;
+		}
+	//}
+
+	dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+	/*
+	var a = (torusFacePointY + torusFacePointX * 9) * 3;
+	var b = (((torusFacePointY + 1) % 9) + torusFacePointX * 9) * 3;
+	var c = (torusFacePointY + ((torusFacePointX + 1) % 18) * 9) * 3;
+	var d = (((torusFacePointY + 1) % 9) + ((torusFacePointX + 1) % 18) * 9) * 3;
+	dc.fillPolygon([
+		[torusPoints[a], torusPoints[a+1]],
+		[torusPoints[b], torusPoints[b+1]],
+		[torusPoints[d], torusPoints[d+1]],
+		[torusPoints[c], torusPoints[c+1]],
+	]);
+	*/
+
+	torusFacePointZZ = (torusFacePointZZ + 1) % 18;
+	for (var z = 0; z < 9; z++) {
+		var a = (z + torusFacePointZZ * 9) * 3;
+		var b = (((z + 1) % 9) + torusFacePointZZ * 9) * 3;
+		var c = (z + ((torusFacePointZZ + 1) % 18) * 9) * 3;
+		var d = (((z + 1) % 9) + ((torusFacePointZZ + 1) % 18) * 9) * 3;
+		dc.fillPolygon([
+			[torusPoints[a], torusPoints[a+1]],
+			[torusPoints[b], torusPoints[b+1]],
+			[torusPoints[d], torusPoints[d+1]],
+			[torusPoints[c], torusPoints[c+1]],
+		]);
+	}
+}
+/*jeanine:p:i:2;p:6;a:r;x:3.75;*/
 
 const t = 83;
 const DS4 = 311;
@@ -1484,28 +1552,6 @@ const CS5 = 554;
 const DS5 = 622;
 const FS5 = 740;
 const GS5 = 831;
-
-	function initialize()
-	{
-		View.initialize();
-		train = new Rez.Drawables.train();
-		backdrop = new Rez.Drawables.backdrop();
-		revision = new WatchUi.Bitmap({:rezId=>Rez.Drawables.revision,:locX=>10,:locY=>30});
-		rbbslogo = new WatchUi.Bitmap({:rezId=>Rez.Drawables.rbbslogo,:locX=>0,:locY=>0});
-		initialize_revision_logo();
-		initialize_revision_logoflat();
-	}
-
-	function timerTick() as Void
-	{
-		badMs += 50;
-		WatchUi.requestUpdate();
-	}
-
-	function timerTick2() as Void
-	{
-		badMs2 += 50;
-	}
 
 const tone0C = [
 	//0C
@@ -1727,8 +1773,30 @@ const tone15 = [
 		}
 		currentTone++;
 	}
+/*jeanine:p:i:6;p:0;a:t;x:433.00;*/
+
+var hasbm = false;
+var bm = new [20];
 
 var epoch;
+
+	function initialize()
+	{
+		View.initialize();
+		train = new Rez.Drawables.train();
+		backdrop = new Rez.Drawables.backdrop();
+		revision = new WatchUi.Bitmap({:rezId=>Rez.Drawables.revision,:locX=>10,:locY=>30});
+		rbbslogo = new WatchUi.Bitmap({:rezId=>Rez.Drawables.rbbslogo,:locX=>0,:locY=>0});
+		initialize_revision_logo();
+		initialize_revision_logoflat();
+		torus_initialize();
+	}
+
+	function timerTick() as Void
+	{
+		badMs += 50;
+		WatchUi.requestUpdate();
+	}
 
 	// Load your resources here
 	function onLayout(dc)
@@ -1736,9 +1804,8 @@ var epoch;
 		epoch = Time.now().value();
 		//WatchUi.animate(revision, :locX, WatchUi.ANIM_TYPE_LINEAR, 10, dc.getWidth() + 50, 10, null);
 		new Timer.Timer().start(method(:timerTick), 50, true);
-		new Timer.Timer().start(method(:timerTick2), 50, true);
 
-		new Timer.Timer().start(method(:music), t, true);
+		new Timer.Timer().start(method(:music), t, true);/*jeanine:r:i:2;*/
 		//Attention.playTone({:toneProfile=>tones});
 	}
 
@@ -1785,9 +1852,14 @@ var epoch;
 		dc.fillCircle(target[9], target[10], 3.0);
 */
 
+		/*
 		if (badMs < 3000) {
 			rbbslogo.draw(dc);
-		} else {
+		} else */{
+			torus(dc);
+		}
+
+		/*
 		var newpoints = points.slice(null, null);
 		make_quat(0.0, Math.toRadians(badMs/30.0), Math.toRadians(badMs/10.0), tmpquat);
 		rotate_batch(points, newpoints, 0, 8, tmpquat);
@@ -1804,7 +1876,7 @@ var epoch;
 			project(target, 0, target, 0);
 			dc.fillCircle(target[0], target[1], 3.0);
 		}
-		}
+		*/
 
 		//revisionlogofull(dc);
 		//revisionlogoflat(dc);
@@ -1815,7 +1887,6 @@ var epoch;
 
 		dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
 		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 20, Graphics.FONT_XTINY, "a " + badMs, Graphics.TEXT_JUSTIFY_CENTER);
-		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 40, Graphics.FONT_XTINY, "b " + badMs2, Graphics.TEXT_JUSTIFY_CENTER);
 		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 60, Graphics.FONT_XTINY, "c " + (currentTone * t), Graphics.TEXT_JUSTIFY_CENTER);
 		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 80, Graphics.FONT_XTINY, "d " + (Time.now().value() - epoch) * 1000, Graphics.TEXT_JUSTIFY_CENTER);
 
