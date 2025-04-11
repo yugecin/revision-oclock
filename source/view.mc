@@ -1377,7 +1377,7 @@ function initialize_revision_logoflat()
 		revisionLogoFlatDrawList[a] = new DrawListEntry();
 	}
 }
-function revisionlogoflat(dc)
+function revisionlogoflat(dc, badMs)
 {
 	var poly0 = [0, 0];
 	var poly1 = [0, 0];
@@ -1817,8 +1817,8 @@ var epoch;
 	function onUpdate(dc)
 	{
 		count++;
-		dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-		dc.fillRectangle(0, 0, dc.getWidth(), dc.getHeight());
+		dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+		dc.clear();
 	/*
 		backdrop.draw(dc);
 		train.draw(dc);
@@ -1852,11 +1852,12 @@ var epoch;
 		dc.fillCircle(target[9], target[10], 3.0);
 */
 
-		/*
 		if (badMs < 3000) {
 			rbbslogo.draw(dc);
-		} else */{
+		} else if (badMs < 10900) {
 			torus(dc);
+		} else {
+			revisionlogoflat(dc, badMs - 10900);
 		}
 
 		/*
