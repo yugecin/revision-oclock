@@ -13,7 +13,6 @@ class View extends WatchUi.View
 	var backdrop;
 	var revision;
 	var rbbslogo;
-	var count = 0;
 	var badMs = 0;
 	/*
 	  +4--------+7
@@ -1755,6 +1754,7 @@ var hasbm = false;
 var bm = new [20];
 
 var epoch;
+var started = false;
 
 	function initialize()
 	{
@@ -1771,8 +1771,17 @@ var epoch;
 
 	function timerTick() as Void
 	{
-		badMs += 50;
-		WatchUi.requestUpdate();
+		if (!started) {
+			var now = Time.now().value();
+			if (epoch != now) {
+				music();/*jeanine:r:i:2;*/
+				epoch = now;
+				started = true;
+			}
+		} else {
+			badMs += 50;
+			WatchUi.requestUpdate();
+		}
 	}
 
 	// Load your resources here
@@ -1781,8 +1790,6 @@ var epoch;
 		epoch = Time.now().value();
 		//WatchUi.animate(revision, :locX, WatchUi.ANIM_TYPE_LINEAR, 10, dc.getWidth() + 50, 10, null);
 		new Timer.Timer().start(method(:timerTick), 50, true);
-
-		music();/*jeanine:r:i:2;*/
 	}
 
 	function onShow()
@@ -1792,18 +1799,13 @@ var epoch;
 	// Update the view
 	function onUpdate(dc)
 	{
-		count++;
 		dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
 		dc.clear();
-	/*
-		backdrop.draw(dc);
-		train.draw(dc);
-		revision.draw(dc);
-		rbbslogo.draw(dc);
-		dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_BLACK);
-		dc.fillRectangle(dc.getWidth() / 2 + Math.cos(count) * 10, dc.getHeight() / 4 + Math.sin(count) * 10, 10, 10);
-		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2, Graphics.FONT_LARGE, "Hello World" + count, Graphics.TEXT_JUSTIFY_CENTER);
-		*/
+
+		if (!started) {
+			rbbslogo.draw(dc);
+			return;
+		}
 
 		//rbbslogo.draw(dc);
 		//revision.draw(dc);
