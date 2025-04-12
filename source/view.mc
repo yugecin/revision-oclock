@@ -1377,7 +1377,7 @@ function initialize_revision_logoflat()
 		revisionLogoFlatDrawList[a] = new DrawListEntry();
 	}
 }
-function revisionlogoflat(dc, badMs)
+function revisionlogoflat(dc, _badMs)
 {
 	var poly0 = [0, 0];
 	var poly1 = [0, 0];
@@ -1387,13 +1387,14 @@ function revisionlogoflat(dc, badMs)
 
 	revisionLogoFlatDrawListCount = 0;
 
-	var yawOffset = Math.toRadians(180.0);
+	var rollOffset = Math.toRadians(-90.0);
+	var badMs = _badMs - 3000; if (badMs < 0) { badMs = 0; }
 	var baseTurnP = badMs/800.0;
 	var baseTurnR = badMs/1000.0;
 	var baseTurnY = badMs/2000.0;
 
 	// outer
-	make_quat(baseTurnP, baseTurnR, baseTurnY + yawOffset, tmpquat);
+	make_quat(baseTurnP, baseTurnR + rollOffset, baseTurnY, tmpquat);
 	rotate_batch(revisionLogoFlatPointsOuterIMMUTABLE, revisionLogoFlatPointsOuter, 0, 48, tmpquat);
 	for (var a = 0; a < 16 * 4; a+=4) {
 		var drawListEntry = revisionLogoFlatDrawList[revisionLogoFlatDrawListCount];
@@ -1415,7 +1416,7 @@ function revisionlogoflat(dc, badMs)
 	}
 
 	// middle
-	make_quat(baseTurnP, baseTurnR, baseTurnY + yawOffset, tmpquat);
+	make_quat(baseTurnP, baseTurnR + rollOffset, baseTurnY, tmpquat);
 	rotate_batch(revisionLogoFlatPointsMiddleIMMUTABLE, revisionLogoFlatPointsMiddle, 0, 48, tmpquat);
 	for (var a = 0; a < 18 * 4; a+=4) {
 		var drawListEntry = revisionLogoFlatDrawList[revisionLogoFlatDrawListCount];
@@ -1437,7 +1438,7 @@ function revisionlogoflat(dc, badMs)
 	}
 
 	// inner
-	make_quat(baseTurnP, baseTurnR, baseTurnY + yawOffset, tmpquat);
+	make_quat(baseTurnP, baseTurnR + rollOffset, baseTurnY, tmpquat);
 	rotate_batch(revisionLogoFlatPointsInnerIMMUTABLE, revisionLogoFlatPointsInner, 0, 26, tmpquat);
 	for (var a = 0; a < 12 * 4; a+=4) {
 		var drawListEntry = revisionLogoFlatDrawList[revisionLogoFlatDrawListCount];
@@ -1731,48 +1732,23 @@ const tone15 = [
 	new Attention.ToneProfile(B_4, t*2),
 ];
 
-	var currentTone = 0;
+var tones = [tone0C, tone0D, tone0E, tone0F, tone11, tone12, tone13, tone14, tone15];
+var musicPattern = 0;
+var musicDrawable;
 
-	function music() as Void
-	{
-		/*
-		if ((currentTone % 64) == 0) {
-			Attention.vibrate([
-				new Attention.VibeProfile(00, t*13),
-				//new Attention.VibeProfile(00, t*9),
-				new Attention.VibeProfile(25, t*3),
-				new Attention.VibeProfile(00, t*13),
-				new Attention.VibeProfile(25, t*3),
-				new Attention.VibeProfile(00, t*13),
-				new Attention.VibeProfile(25, t*3),
-				new Attention.VibeProfile(00, t*13),
-				new Attention.VibeProfile(25, t*3),
-				//new Attention.VibeProfile(00, t*4),
-			]);
-		}
-		*/
-		// tone start 4*t after vibe starts
-		if (currentTone == 4) {
-			Attention.playTone({:toneProfile=>tone0C});
-		} else if (currentTone == 68) {
-			Attention.playTone({:toneProfile=>tone0D});
-		} else if (currentTone == 132) {
-			Attention.playTone({:toneProfile=>tone0E});
-		} else if (currentTone == 196) {
-			Attention.playTone({:toneProfile=>tone0F});
-		} else if (currentTone == 260) {
-			Attention.playTone({:toneProfile=>tone11});
-		} else if (currentTone == 324) {
-			Attention.playTone({:toneProfile=>tone12});
-		} else if (currentTone == 388) {
-			Attention.playTone({:toneProfile=>tone13});
-		} else if (currentTone == 452) {
-			Attention.playTone({:toneProfile=>tone14});
-		} else if (currentTone == 516) {
-			Attention.playTone({:toneProfile=>tone15});
-		}
-		currentTone++;
+function music_initialize()
+{
+	musicDrawable = new Rez.Drawables.transrect();
+}
+
+function music() as Void
+{
+	if (musicPattern < tones.size()) {
+		Attention.playTone({:toneProfile=>tones[musicPattern]});
+		musicPattern++;
+		WatchUi.animate(musicDrawable, :locX, WatchUi.ANIM_TYPE_LINEAR, 0, 1000, t*64/1000.0, method(:music));
 	}
+}
 /*jeanine:p:i:6;p:0;a:t;x:433.00;*/
 
 var hasbm = false;
@@ -1790,6 +1766,7 @@ var epoch;
 		initialize_revision_logo();
 		initialize_revision_logoflat();
 		torus_initialize();
+		music_initialize();
 	}
 
 	function timerTick() as Void
@@ -1805,8 +1782,7 @@ var epoch;
 		//WatchUi.animate(revision, :locX, WatchUi.ANIM_TYPE_LINEAR, 10, dc.getWidth() + 50, 10, null);
 		new Timer.Timer().start(method(:timerTick), 50, true);
 
-		new Timer.Timer().start(method(:music), t, true);/*jeanine:r:i:2;*/
-		//Attention.playTone({:toneProfile=>tones});
+		music();/*jeanine:r:i:2;*/
 	}
 
 	function onShow()
@@ -1855,12 +1831,7 @@ var epoch;
 		if (badMs < 3000) {
 			rbbslogo.draw(dc);
 		} else if (badMs < 10900) {
-			torus(dc);
-		} else {
-			revisionlogoflat(dc, badMs - 10900);
-		}
-
-		/*
+			//torus(dc);
 		var newpoints = points.slice(null, null);
 		make_quat(0.0, Math.toRadians(badMs/30.0), Math.toRadians(badMs/10.0), tmpquat);
 		rotate_batch(points, newpoints, 0, 8, tmpquat);
@@ -1877,7 +1848,9 @@ var epoch;
 			project(target, 0, target, 0);
 			dc.fillCircle(target[0], target[1], 3.0);
 		}
-		*/
+		} else {
+			revisionlogoflat(dc, badMs - 10900);
+		}
 
 		//revisionlogofull(dc);
 		//revisionlogoflat(dc);
@@ -1888,8 +1861,8 @@ var epoch;
 
 		dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
 		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 20, Graphics.FONT_XTINY, "a " + badMs, Graphics.TEXT_JUSTIFY_CENTER);
-		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 60, Graphics.FONT_XTINY, "c " + (currentTone * t), Graphics.TEXT_JUSTIFY_CENTER);
 		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 80, Graphics.FONT_XTINY, "d " + (Time.now().value() - epoch) * 1000, Graphics.TEXT_JUSTIFY_CENTER);
+		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 60, Graphics.FONT_XTINY, "mp " + musicPattern, Graphics.TEXT_JUSTIFY_CENTER);
 
 	/*
 		if (!hasbm) {
