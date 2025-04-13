@@ -1387,7 +1387,7 @@ function revisionlogoflat(dc, _badMs)
 	revisionLogoFlatDrawListCount = 0;
 
 	var rollOffset = Math.toRadians(-90.0);
-	var badMs = _badMs - 3000; if (badMs < 0) { badMs = 0; }
+	var badMs = _badMs - 1000; if (badMs < 0) { badMs = 0; }
 	var baseTurnP = badMs/800.0;
 	var baseTurnR = badMs/1000.0;
 	var baseTurnY = badMs/2000.0;
@@ -1553,11 +1553,11 @@ function scroller(dc)
 {
 	dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
 	for (var i = 0; i < scrollerText.size(); i++) {
-		var angle = (-i * 5.0 + badMs / 20).toNumber() % 360;
-		if (angle > 0 && angle < 180) {
+		var angle = (i * 5.0 - (badMs - 3000) / 20 + 10).toNumber();
+		if (angle < 0 && angle > -180) {
 			angle = Math.toRadians(angle);
 			var x = dc.getWidth() * (.5 + .45 * Math.cos(angle));
-			var y = dc.getHeight() * (.5 + .45 * Math.sin(angle));
+			var y = dc.getHeight() * (.5 - .45 * Math.sin(angle));
 			dc.drawText(x, y, Graphics.FONT_XTINY, scrollerText[i].toString().toUpper(), Graphics.TEXT_JUSTIFY_CENTER | 4);
 		}
 	}
@@ -1786,6 +1786,7 @@ var started = false;
 		train = new Rez.Drawables.train();
 		boingFrames = [
 			new Rez.Drawables.boing0(),
+			/*
 			new Rez.Drawables.boing1(),
 			new Rez.Drawables.boing2(),
 			new Rez.Drawables.boing3(),
@@ -1805,6 +1806,7 @@ var started = false;
 			new Rez.Drawables.boing17(),
 			new Rez.Drawables.boing18(),
 			new Rez.Drawables.boing19(),
+			*/
 		];
 		backdrop = new Rez.Drawables.backdrop();
 		revision = new WatchUi.Bitmap({:rezId=>Rez.Drawables.revision,:locX=>10,:locY=>30});
@@ -1898,7 +1900,7 @@ var started = false;
 			dc.fillCircle(target[0], target[1], 3.0);
 		}
 		*/
-			boingframe = (boingframe + 1) % 20;
+			boingframe = (boingframe + 1) % boingFrames.size();
 			boingFrames[boingframe].draw(dc);
 			scroller(dc);/*jeanine:r:i:9;*/
 		} else {
