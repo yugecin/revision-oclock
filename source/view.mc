@@ -1540,7 +1540,90 @@ function torus(dc)
 		]);
 	}
 }
-/*jeanine:p:i:2;p:6;a:r;x:3.75;*/
+/*jeanine:p:i:8;p:6;a:r;x:158.00;*/
+function boingball(dc)
+{
+	var mid = dc.getWidth() / 2;
+	var len = mid * 0.8;
+	var l = new [9];
+	var r = new [9];
+	var z;
+	z = Math.toRadians(16+90); l[0] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16+67.5); l[1] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16+45); l[2] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16+22.5); l[3] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16); l[4] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16-22.5); l[5] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16-45.5); l[6] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16-67.5); l[7] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16-90); l[8] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	r[0] = l[0];
+	z = Math.toRadians(16+112.5); r[1] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16+135); r[2] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16+157.5); r[3] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16+180); r[4] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16+202.5); r[5] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16+225); r[6] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	z = Math.toRadians(16+247.5); r[7] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
+	r[8] = l[8];
+	var ms = badMs / 10;
+	var msmod = ms % 225;
+	var col = ((ms - msmod) / 225) % 2;
+	for (var a = 0; a < 8; a++) {
+		var progressLeftAngle = /*-22.5 +*/ msmod / 10;
+		var progressLeft = Math.cos(Math.toRadians(progressLeftAngle)) / 2 + .5;
+		for (var b = 0; b < 8; b++) {
+			var rightTopX = r[a][0];
+			var rightTopY = r[a][1];
+			var rightBotX = r[a+1][0];
+			var rightBotY = r[a+1][1];
+			var leftTopX = l[a][0];
+			var leftTopY = l[a][1];
+			var leftBotX = l[a+1][0];
+			var leftBotY = l[a+1][1];
+			var progressRight = progressLeft;
+			if (b == 71) {
+				progressLeft = 0.0;
+			} else {
+				if (b == 0) {
+					//progressRight = 1.0;
+				}
+				progressLeftAngle += 22.5;
+				progressLeft = Math.cos(Math.toRadians(progressLeftAngle)) / 2 + .5;
+			}
+			dc.setColor(((a + b) % 2) == col ? Graphics.COLOR_RED : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+			dc.fillPolygon([
+				[lerp(rightTopX, leftTopX, progressLeft), lerp(rightTopY, leftTopY, progressLeft)],
+				[lerp(rightTopX, leftTopX, progressRight), lerp(rightTopY, leftTopY, progressRight)],
+				[lerp(rightBotX, leftBotX, progressRight), lerp(rightBotY, leftBotY, progressRight)],
+				[lerp(rightBotX, leftBotX, progressLeft), lerp(rightBotY, leftBotY, progressLeft)],
+			]);
+		}
+	}
+}
+/*jeanine:p:i:9;p:6;a:r;x:3.00;y:3.00;*/
+var scrollerBmLetter;
+var scrollerBmAll;
+var scrollerText = "greetings go here".toCharArray();
+
+function scroller_initialize(dc)
+{
+}
+
+function scroller(dc)
+{
+	dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+	for (var i = 0; i < scrollerText.size(); i++) {
+		var angle = (-i * 5.0 + badMs / 20).toNumber() % 360;
+		if (angle > 0 && angle < 180) {
+			angle = Math.toRadians(angle);
+			var x = dc.getWidth() * (.5 + .45 * Math.cos(angle));
+			var y = dc.getHeight() * (.5 + .45 * Math.sin(angle));
+			dc.drawText(x, y, Graphics.FONT_XTINY, scrollerText[i].toString().toUpper(), Graphics.TEXT_JUSTIFY_CENTER | 4);
+		}
+	}
+}
+/*jeanine:p:i:2;p:6;a:r;x:444.00;*/
 
 const t = 83;
 const DS4 = 311;
@@ -1834,6 +1917,7 @@ var started = false;
 			rbbslogo.draw(dc);
 		} else if (badMs < 10900) {
 			//torus(dc);
+			/*
 		var newpoints = points.slice(null, null);
 		make_quat(0.0, Math.toRadians(badMs/30.0), Math.toRadians(badMs/10.0), tmpquat);
 		rotate_batch(points, newpoints, 0, 8, tmpquat);
@@ -1850,6 +1934,9 @@ var started = false;
 			project(target, 0, target, 0);
 			dc.fillCircle(target[0], target[1], 3.0);
 		}
+		*/
+			boingball(dc);/*jeanine:r:i:8;*/
+			scroller(dc);/*jeanine:r:i:9;*/
 		} else {
 			revisionlogoflat(dc, badMs - 10900);
 		}
@@ -2085,5 +2172,10 @@ var started = false;
 	function dot(a, b)
 	{
 		return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+	}
+
+	function lerp(a, b, x)
+	{
+		return a + (b - a) * x;
 	}
 }
