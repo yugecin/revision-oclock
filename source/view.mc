@@ -1540,68 +1540,7 @@ function torus(dc)
 		]);
 	}
 }
-/*jeanine:p:i:8;p:6;a:r;x:158.00;*/
-function boingball(dc)
-{
-	var mid = dc.getWidth() / 2;
-	var len = mid * 0.8;
-	var l = new [9];
-	var r = new [9];
-	var z;
-	z = Math.toRadians(16+90); l[0] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16+67.5); l[1] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16+45); l[2] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16+22.5); l[3] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16); l[4] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16-22.5); l[5] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16-45.5); l[6] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16-67.5); l[7] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16-90); l[8] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	r[0] = l[0];
-	z = Math.toRadians(16+112.5); r[1] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16+135); r[2] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16+157.5); r[3] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16+180); r[4] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16+202.5); r[5] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16+225); r[6] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	z = Math.toRadians(16+247.5); r[7] = [mid+len*Math.cos(z), mid+len*Math.sin(z)];
-	r[8] = l[8];
-	var ms = badMs / 10;
-	var msmod = ms % 225;
-	var col = ((ms - msmod) / 225) % 2;
-	for (var a = 0; a < 8; a++) {
-		var progressLeftAngle = /*-22.5 +*/ msmod / 10;
-		var progressLeft = Math.cos(Math.toRadians(progressLeftAngle)) / 2 + .5;
-		for (var b = 0; b < 8; b++) {
-			var rightTopX = r[a][0];
-			var rightTopY = r[a][1];
-			var rightBotX = r[a+1][0];
-			var rightBotY = r[a+1][1];
-			var leftTopX = l[a][0];
-			var leftTopY = l[a][1];
-			var leftBotX = l[a+1][0];
-			var leftBotY = l[a+1][1];
-			var progressRight = progressLeft;
-			if (b == 71) {
-				progressLeft = 0.0;
-			} else {
-				if (b == 0) {
-					//progressRight = 1.0;
-				}
-				progressLeftAngle += 22.5;
-				progressLeft = Math.cos(Math.toRadians(progressLeftAngle)) / 2 + .5;
-			}
-			dc.setColor(((a + b) % 2) == col ? Graphics.COLOR_RED : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-			dc.fillPolygon([
-				[lerp(rightTopX, leftTopX, progressLeft), lerp(rightTopY, leftTopY, progressLeft)],
-				[lerp(rightTopX, leftTopX, progressRight), lerp(rightTopY, leftTopY, progressRight)],
-				[lerp(rightBotX, leftBotX, progressRight), lerp(rightBotY, leftBotY, progressRight)],
-				[lerp(rightBotX, leftBotX, progressLeft), lerp(rightBotY, leftBotY, progressLeft)],
-			]);
-		}
-	}
-}
-/*jeanine:p:i:9;p:6;a:r;x:3.00;y:3.00;*/
+/*jeanine:p:i:9;p:6;a:r;x:4.00;*/
 var scrollerBmLetter;
 var scrollerBmAll;
 var scrollerText = "greetings go here".toCharArray();
@@ -1835,6 +1774,8 @@ function music() as Void
 
 var hasbm = false;
 var bm = new [20];
+var boingFrames;
+var boingframe = 0;
 
 var epoch;
 var started = false;
@@ -1843,6 +1784,28 @@ var started = false;
 	{
 		View.initialize();
 		train = new Rez.Drawables.train();
+		boingFrames = [
+			new Rez.Drawables.boing0(),
+			new Rez.Drawables.boing1(),
+			new Rez.Drawables.boing2(),
+			new Rez.Drawables.boing3(),
+			new Rez.Drawables.boing4(),
+			new Rez.Drawables.boing5(),
+			new Rez.Drawables.boing6(),
+			new Rez.Drawables.boing7(),
+			new Rez.Drawables.boing8(),
+			new Rez.Drawables.boing9(),
+			new Rez.Drawables.boing10(),
+			new Rez.Drawables.boing11(),
+			new Rez.Drawables.boing12(),
+			new Rez.Drawables.boing13(),
+			new Rez.Drawables.boing14(),
+			new Rez.Drawables.boing15(),
+			new Rez.Drawables.boing16(),
+			new Rez.Drawables.boing17(),
+			new Rez.Drawables.boing18(),
+			new Rez.Drawables.boing19(),
+		];
 		backdrop = new Rez.Drawables.backdrop();
 		revision = new WatchUi.Bitmap({:rezId=>Rez.Drawables.revision,:locX=>10,:locY=>30});
 		rbbslogo = new WatchUi.Bitmap({:rezId=>Rez.Drawables.rbbslogo,:locX=>0,:locY=>0});
@@ -1935,7 +1898,8 @@ var started = false;
 			dc.fillCircle(target[0], target[1], 3.0);
 		}
 		*/
-			boingball(dc);/*jeanine:r:i:8;*/
+			boingframe = (boingframe + 1) % 20;
+			boingFrames[boingframe].draw(dc);
 			scroller(dc);/*jeanine:r:i:9;*/
 		} else {
 			revisionlogoflat(dc, badMs - 10900);
