@@ -14,25 +14,6 @@ class View extends WatchUi.View
 	var revision;
 	var rbbslogo;
 	var badMs = 0;
-	/*
-	  +4--------+7
-	 /|        /|
-	+0--------+3|
-	| |       | |
-	|5+-------|-+6
-	|/        |/
-	+1--------+2
-	*/
-	var points = [
-		-10.0, 10.0, 10.0,
-		-10.0, 10.0, -10.0,
-		10.0, 10.0, -10.0,
-		10.0, 10.0, 10.0,
-		-10.0, -10.0, 10.0,
-		-10.0, -10.0, -10.0,
-		10.0, -10.0, -10.0,
-		10.0, -10.0, 10.0
-	];
 	const campos_y = -100.0;
 	var target = [0.0, 0.0, 0.0, 	0.0, 0.0, 0.0,	0.0, 0.0, 0.0,	0.0, 0.0, 0.0];
 	var tmpquat = [0.0, 0.0, 0.0, 0.0];
@@ -1139,10 +1120,12 @@ function torus(dc)
 		]);
 	}
 }
-/*jeanine:p:i:9;p:6;a:r;x:4.00;*/
+/*jeanine:p:i:9;p:10;a:t;x:3.75;*/
 var scrollerBmLetter;
 var scrollerBmAll;
 var scrollerText = "greetings go here".toCharArray();
+var scrollerInitialDraw = true;
+var scrollerAngle = 0;
 
 function scroller_initialize(dc)
 {
@@ -1150,14 +1133,208 @@ function scroller_initialize(dc)
 
 function scroller(dc)
 {
+	//dc.clear();
+	//dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_WHITE);
+	var rr2 = dc.getWidth() / 2;
 	dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+	if (scrollerInitialDraw) {
+		scrollerInitialDraw = false;
+		dc.drawCircle(rr2, rr2, rr2-9);
+		dc.setPenWidth(18);
+		dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_WHITE);
+		dc.setPenWidth(16);
+		dc.drawArc(rr2, rr2, rr2-9, Graphics.ARC_CLOCKWISE, 180, 0);
+	} else {
+		dc.setPenWidth(18);
+		dc.drawArc(rr2, rr2, rr2-9, Graphics.ARC_CLOCKWISE, 0, -180);
+	}
+	dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+	scrollerAngle += 3;
 	for (var i = 0; i < scrollerText.size(); i++) {
-		var angle = (i * 5.0 - (badMs - 3000) / 20 + 10).toNumber();
+		var angle = (i * 6.0 - scrollerAngle + 10).toNumber();
+		// TODO: break
 		if (angle < 0 && angle > -180) {
 			angle = Math.toRadians(angle);
 			var x = dc.getWidth() * (.5 + .45 * Math.cos(angle));
 			var y = dc.getHeight() * (.5 - .45 * Math.sin(angle));
 			dc.drawText(x, y, Graphics.FONT_XTINY, scrollerText[i].toString().toUpper(), Graphics.TEXT_JUSTIFY_CENTER | 4);
+		}
+	}
+}
+/*jeanine:p:i:10;p:7;a:t;x:3.75;*/
+/*
+  +4--------+7
+ /|        /|
++0--------+3|
+| |       | |
+|5+-------|-+6
+|/        |/
++1--------+2
+*/
+var cubesPointsIMMUTABLE = [
+	-20.0, 20.0, 20.0,
+	-20.0, 20.0, -20.0,
+	20.0, 20.0, -20.0,
+	20.0, 20.0, 20.0,
+	-20.0, -20.0, 20.0,
+	-20.0, -20.0, -20.0,
+	20.0, -20.0, -20.0,
+	20.0, -20.0, 20.0
+];
+var cubesPoints = new [8*3];
+var cubesFaces = [
+	0, 3, 2, 1, // F (0)
+	4, 7, 3, 0, // U (1)
+	5, 6, 7, 4, // B (2)
+	1, 2, 6, 5, // D (3)
+	4, 0, 1, 5, // L (4)
+	3, 7, 6, 2, // R (5)
+];
+var cubesFacesDots = new [6];
+var cubesLines = [
+	0, 4, 4, 7, 7, 3, 3, 0,
+	1, 5, 5, 6, 6, 2, 2, 1,
+	0, 1, 4, 5, 7, 6, 3, 2,
+];
+var cubesLinesToFaces = [ // 2 per line
+	1, 4, 1, 2, 1, 5, 1, 0,
+	3, 4, 2, 3, 5, 3, 0, 3,
+	0, 4, 2, 4, 2, 5, 0, 5,
+];
+var cubesPointsToFaces = [ // 3 per point
+	0, 1, 4,
+	0, 3, 4,
+	0, 3, 5,
+	0, 1, 5,
+	1, 2, 4,
+	2, 3, 4,
+	2, 3, 5,
+	1, 2, 5,
+];
+var cubePitch = 0.0;
+var cubeRoll = 0.0;
+var cubeYaw = 0.0;
+var cubeLineLerp = 0.0;
+var cubeArcDeg = 180;
+var cubeArcPhase = 0;
+
+function cubes(dc, goodS, badMs)
+{
+	cubePitch += 0.07;
+	if (goodS >= 6) {
+		cubeRoll += .04; // TODO: decide if I want this roll
+		cubeYaw += .03;
+	}
+	if (goodS < 21) {
+		dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+		dc.clear();
+	}
+
+	make_quat(cubePitch, cubeRoll, cubeYaw, tmpquat);
+	rotate_batch(cubesPointsIMMUTABLE, cubesPoints, 0, 8, tmpquat);
+	for (var i = 0; i < 6; i++) {
+		cubesFacesDots[i] = face_normal_dot_rayvec_normalized(cubesPoints, cubesFaces, i*4);
+	}
+	project_batch_unchecked(cubesPoints, 0, 8);
+
+	if (goodS < 6) {
+		dc.setPenWidth(2);
+		dc.setColor(Graphics.COLOR_PURPLE, Graphics.COLOR_TRANSPARENT);
+		var npoints = goodS - 1;
+		npoints = npoints < 1 ? 1 : npoints > 4 ? 4 : npoints;
+		for (var a = 4; a < 4 + npoints; a++) {
+			dc.fillCircle(cubesPoints[a*3], cubesPoints[a*3+1], 3);
+		}
+	} else if (goodS < 15) {
+		dc.setPenWidth(2);
+		dc.setColor(Graphics.COLOR_PURPLE, Graphics.COLOR_TRANSPARENT);
+		for (var a = 0; a < 8; a++) {
+			var z = a*3;
+			if (cubesFacesDots[cubesPointsToFaces[z]] > 0 || cubesFacesDots[cubesPointsToFaces[z+1]] > 0 || cubesFacesDots[cubesPointsToFaces[z+2]] > 0) {
+				dc.fillCircle(cubesPoints[a*3], cubesPoints[a*3+1], 3);
+			}
+		}
+		if (goodS > 10) {
+			if (cubeLineLerp < 1.0) {
+				cubeLineLerp += 0.02;
+			} else {
+				cubeLineLerp = 1.0;
+			}
+			for (var i = 0; i < 24; i+=2) {
+				if (cubesFacesDots[cubesLinesToFaces[i]] > 0 || cubesFacesDots[cubesLinesToFaces[i+1]] > 0) {
+					var l1 = cubesLines[i]*3;
+					var l2 = cubesLines[i+1]*3;
+					var a = cubesPoints[l1];
+					var b = cubesPoints[l1+1];
+					var c = cubesPoints[l2];
+					var d = cubesPoints[l2+1];
+					c = lerp(a, c, cubeLineLerp);
+					d = lerp(b, d, cubeLineLerp);
+					dc.drawLine(a, b, c, d);
+				}
+			}
+		}
+	} else if (goodS < 20) {
+		for (var i = 0; i < 6; i++) {
+			var col = cubesFacesDots[i];
+			if (col > 0.0) {
+				if (col > 1.0) {
+					col = 1.0;
+				}
+				var red = ((0.3 + 0.7 * col) * 0xFF).toNumber() << 16;
+				dc.setColor(red, Graphics.COLOR_BLACK);
+				var z = i * 4;
+				var a = cubesFaces[z]*3;
+				var b = cubesFaces[z+1]*3;
+				var c = cubesFaces[z+2]*3;
+				var d = cubesFaces[z+3]*3;
+				dc.fillPolygon([
+					[cubesPoints[a], cubesPoints[a+1]],
+					[cubesPoints[b], cubesPoints[b+1]],
+					[cubesPoints[c], cubesPoints[c+1]],
+					[cubesPoints[d], cubesPoints[d+1]]
+				]);
+			}
+		}
+	} else if (goodS < 26) {
+		dc.setPenWidth(1);
+		dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_BLACK);
+		for (var i = 0; i < 24; i+=2) {
+			if (cubesFacesDots[cubesLinesToFaces[i]] > 0 || cubesFacesDots[cubesLinesToFaces[i+1]] > 0) {
+				var l1 = cubesLines[i]*3;
+				var l2 = cubesLines[i+1]*3;
+				var a = cubesPoints[l1];
+				var b = cubesPoints[l1+1];
+				var c = cubesPoints[l2];
+				var d = cubesPoints[l2+1];
+				dc.drawLine(a, b, c, d);
+			}
+		}
+
+		var rr2 = dc.getWidth() / 2;
+		dc.setPenWidth(18);
+		if (cubeArcPhase == 0) {
+			cubeArcDeg -= 5;
+			if (cubeArcDeg < -179) {
+				cubeArcDeg = -179;
+			}
+			dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_WHITE);
+			dc.drawArc(rr2, rr2, rr2-9, Graphics.ARC_CLOCKWISE, 180, cubeArcDeg);
+			if (cubeArcDeg == -179) {
+				cubeArcDeg = 180;
+				cubeArcPhase = 1;
+			}
+		} else if (cubeArcPhase == 1) {
+			dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_WHITE);
+			dc.drawCircle(rr2, rr2, rr2-9);
+
+			cubeArcDeg -= 5;
+			if (cubeArcDeg < 0) {
+				cubeArcDeg = 0;
+			}
+			dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_WHITE);
+			dc.setPenWidth(16);
+			dc.drawArc(rr2, rr2, rr2-9, Graphics.ARC_CLOCKWISE, 180, cubeArcDeg);
 		}
 	}
 }
@@ -1369,7 +1546,7 @@ function music() as Void
 		WatchUi.animate(musicDrawable, :locX, WatchUi.ANIM_TYPE_LINEAR, 0, 1000, t*64/1000.0, method(:music));
 	}
 }
-/*jeanine:p:i:6;p:0;a:t;x:433.00;*/
+/*jeanine:p:i:6;p:0;a:t;x:635.00;*/
 
 var hasbm = false;
 var bm = new [20];
@@ -1446,13 +1623,14 @@ var started = false;
 	// Update the view
 	function onUpdate(dc)
 	{
-		dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
-		dc.clear();
-
 		if (!started) {
+			dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+			dc.clear();
 			rbbslogo.draw(dc);
 			return;
 		}
+
+		var goodS = Time.now().value() - epoch;
 
 		//rbbslogo.draw(dc);
 		//revision.draw(dc);
@@ -1477,10 +1655,26 @@ var started = false;
 		dc.fillCircle(target[9], target[10], 3.0);
 */
 
+		if (goodS < 26) {
+			cubes(dc, goodS, badMs);
+		} else {
+			boingframe = (boingframe + 1) % boingFrames.size();
+			boingFrames[boingframe].draw(dc);
+			scroller(dc);
+		}
+		/*
 		if (badMs < 3000) {
 			rbbslogo.draw(dc);
 		} else if (badMs < 10900) {
 			//torus(dc);
+			boingframe = (boingframe + 1) % boingFrames.size();
+			boingFrames[boingframe].draw(dc);
+			scroller(dc);
+		} else {
+			revisionlogoflat(dc, badMs - 10900);
+		}
+		*/
+
 			/*
 		var newpoints = points.slice(null, null);
 		make_quat(0.0, Math.toRadians(badMs/30.0), Math.toRadians(badMs/10.0), tmpquat);
@@ -1499,12 +1693,6 @@ var started = false;
 			dc.fillCircle(target[0], target[1], 3.0);
 		}
 		*/
-			boingframe = (boingframe + 1) % boingFrames.size();
-			boingFrames[boingframe].draw(dc);
-			scroller(dc);/*jeanine:r:i:9;*/
-		} else {
-			revisionlogoflat(dc, badMs - 10900);
-		}
 
 		//revisionlogofull(dc);
 		//revisionlogoflat(dc);
@@ -1515,7 +1703,7 @@ var started = false;
 
 		dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
 		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 20, Graphics.FONT_XTINY, "a " + badMs, Graphics.TEXT_JUSTIFY_CENTER);
-		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 80, Graphics.FONT_XTINY, "d " + (Time.now().value() - epoch) * 1000, Graphics.TEXT_JUSTIFY_CENTER);
+		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 80, Graphics.FONT_XTINY, "d " + goodS * 1000, Graphics.TEXT_JUSTIFY_CENTER);
 		dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 + 60, Graphics.FONT_XTINY, "mp " + musicPattern, Graphics.TEXT_JUSTIFY_CENTER);
 
 	/*
@@ -1703,7 +1891,34 @@ var started = false;
 		if (dot == 0.0) {
 			return 0.0;
 		}
-		// TODO: do we need it normalized? if we're not gonna shade, then no
+		return normx * rvx + normy * rvy + normz * rvz;
+	}
+
+	function face_normal_dot_rayvec_normalized(points, faces, faceIndex) as Lang.Float
+	{
+		var b = faces[faceIndex]*3;
+		var a = faces[faceIndex+1]*3;
+		var c = faces[faceIndex+2]*3;
+		var ax = points[a];
+		var ay = points[a+1];
+		var az = points[a+2];
+		var bmax = points[b] - ax;
+		var bmay = points[b+1] - ay;
+		var bmaz = points[b+2] - az;
+		var cmax = points[c] - ax;
+		var cmay = points[c+1] - ay;
+		var cmaz = points[c+2] - az;
+		var normx = bmay * cmaz - bmaz * cmay;
+		var normy = bmaz * cmax - bmax * cmaz;
+		var normz = bmax * cmay - bmay * cmax;
+		var rvx = points[a];
+		var rvy = points[a+1] - campos_y;
+		var rvz = points[a+2];
+
+		var dot = normx * rvx + normy * rvy + normz * rvz;
+		if (dot == 0.0) {
+			return 0.0;
+		}
 		var normd = Math.sqrt(normx * normx + normy * normy + normz * normz);
 		var rvd = Math.sqrt(rvx * rvx + rvy * rvy + rvz * rvz);
 		return normx / normd * rvx / rvd + normy / normd * rvy / rvd + normz / normd * rvz / rvd;
