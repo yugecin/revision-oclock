@@ -707,6 +707,8 @@ function initialize_revision_logo()
 
 function revisionlogofull(dc)
 {
+	dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+	dc.clear();
 	var poly0 = [0, 0];
 	var poly1 = [0, 0];
 	var poly2 = [0, 0];
@@ -726,7 +728,7 @@ function revisionlogofull(dc)
 	project_batch_unchecked(revisionLogoPointsOuter, 0, 96);
 	if (dot_front > 0) {
 		dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-		for (var a = 0; a < 36 * 4; a+=4) {
+		for (var a = 0; a < 16 * 4; a+=4) {
 			var i = revisionLogoFacesOuterFront[a]*3;
 			poly0[0] = revisionLogoPointsOuter[i];
 			poly0[1] = revisionLogoPointsOuter[i+1];
@@ -743,7 +745,7 @@ function revisionlogofull(dc)
 		}
 	} else if (dot_front < 0) {
 		dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-		for (var a = 0; a < 36 * 4; a+=4) {
+		for (var a = 0; a < 16 * 4; a+=4) {
 			var i = revisionLogoFacesOuterBack[a]*3;
 			poly0[0] = revisionLogoPointsOuter[i];
 			poly0[1] = revisionLogoPointsOuter[i+1];
@@ -1129,8 +1131,8 @@ function scroller_initialize(dc)
 
 function scroller(dc)
 {
+	//dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
 	//dc.clear();
-	//dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_WHITE);
 	var rr2 = dc.getWidth() / 2;
 	dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
 	if (scrollerInitialDraw) {
@@ -1588,7 +1590,7 @@ var started = false;
 		if (!started) {
 			var now = Time.now().value();
 			if (epoch != now) {
-				music();/*jeanine:r:i:2;*/
+				//music();/*jeanine:r:i:2;*/
 				epoch = now;
 				started = true;
 			}
