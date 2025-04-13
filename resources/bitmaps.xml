@@ -1,5 +1,4 @@
 <resources>
     <bitmap id="LauncherIcon" filename="icon.png" />
-    <bitmap id="revision" filename="revision.png" />
     <bitmap id="rbbslogo" filename="rbbs-bad-fs8.png" />
 </resources>
