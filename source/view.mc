@@ -956,6 +956,7 @@ function initialize_revision_logoflat()
 }
 function revisionlogoflat(dc, _badMs)
 {
+	// TODO: at the end, do less and less faces until blank and then exit :)
 	var poly0 = [0, 0];
 	var poly1 = [0, 0];
 	var poly2 = [0, 0];
@@ -1121,7 +1122,7 @@ function torus(dc)
 /*jeanine:p:i:9;p:10;a:t;x:3.75;*/
 var scrollerBmLetter;
 var scrollerBmAll;
-var scrollerText = "greetings go here".toCharArray();
+var scrollerText = "greetings go here  Echtzeit    spacepigs    Slipstream    Ninjadev    SpeckDrumm    Moonbase    scenesat    BaaS".toCharArray();
 var scrollerInitialDraw = true;
 var scrollerAngle = 0;
 
@@ -1153,8 +1154,8 @@ function scroller(dc)
 		// TODO: break
 		if (angle < 0 && angle > -180) {
 			angle = Math.toRadians(angle);
-			var x = dc.getWidth() * (.5 + .45 * Math.cos(angle));
-			var y = dc.getHeight() * (.5 - .45 * Math.sin(angle));
+			var x = dc.getWidth() * (.5 + .46 * Math.cos(angle));
+			var y = dc.getHeight() * (.5 - .46 * Math.sin(angle));
 			dc.drawText(x, y, Graphics.FONT_XTINY, scrollerText[i].toString().toUpper(), Graphics.TEXT_JUSTIFY_CENTER | 4);
 		}
 	}
@@ -1544,7 +1545,7 @@ function music() as Void
 		WatchUi.animate(musicDrawable, :locX, WatchUi.ANIM_TYPE_LINEAR, 0, 1000, t*64/1000.0, method(:music));
 	}
 }
-/*jeanine:p:i:6;p:0;a:t;x:635.00;*/
+/*jeanine:p:i:6;p:0;a:t;x:720.00;*/
 var boingFrames;
 var boingframe = 0;
 
@@ -1589,7 +1590,7 @@ var started = false;
 	{
 		if (!started) {
 			var now = Time.now().value();
-			if (epoch != now) {
+			if (epoch < now) {
 				//music();/*jeanine:r:i:2;*/
 				epoch = now;
 				started = true;
@@ -1603,7 +1604,7 @@ var started = false;
 	// Load your resources here
 	function onLayout(dc)
 	{
-		epoch = Time.now().value();
+		epoch = Time.now().value() + 3;
 		new Timer.Timer().start(method(:timerTick), 50, true);
 	}
 
