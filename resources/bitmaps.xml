@@ -1,4 +1,4 @@
 <resources>
     <bitmap id="LauncherIcon" filename="icon.png" />
-    <bitmap id="rbbslogo" filename="rbbs-bad-fs8.png" />
+    <bitmap id="rbbslogo" filename="rbbs.png" />
 </resources>
