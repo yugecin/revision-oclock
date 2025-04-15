@@ -1242,7 +1242,7 @@ function cubes(dc, goodS, badMs)
 		var npoints = goodS - 1;
 		npoints = npoints < 1 ? 1 : npoints > 4 ? 4 : npoints;
 		for (var a = 4; a < 4 + npoints; a++) {
-			dc.fillCircle(cubesPoints[a*3], cubesPoints[a*3+1], 3);
+			dc.fillCircle(cubesPoints[a*3], cubesPoints[a*3+1], 4);
 		}
 	} else if (goodS < 15) {
 		dc.setPenWidth(2);
@@ -1250,7 +1250,7 @@ function cubes(dc, goodS, badMs)
 		for (var a = 0; a < 8; a++) {
 			var z = a*3;
 			if (cubesFacesDots[cubesPointsToFaces[z]] > 0 || cubesFacesDots[cubesPointsToFaces[z+1]] > 0 || cubesFacesDots[cubesPointsToFaces[z+2]] > 0) {
-				dc.fillCircle(cubesPoints[a*3], cubesPoints[a*3+1], 3);
+				dc.fillCircle(cubesPoints[a*3], cubesPoints[a*3+1], 4);
 			}
 		}
 		if (goodS > 10) {
