@@ -1104,7 +1104,7 @@ function initialize_revision_logoflat()
 		revisionLogoFlatDrawList[a] = new DrawListEntry();
 	}
 }
-function revisionlogoflat(dc, _badMs)
+function revisionlogoflat(dc, badMs)
 {
 	dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
 	dc.clear();
@@ -1118,7 +1118,6 @@ function revisionlogoflat(dc, _badMs)
 	revisionLogoFlatDrawListCount = 0;
 
 	var rollOffset = Math.toRadians(-90.0);
-	var badMs = _badMs - 1000; if (badMs < 0) { badMs = 0; }
 	var baseTurnP = badMs/800.0;
 	var baseTurnR = badMs/1000.0;
 	var baseTurnY = badMs/2000.0;
@@ -1184,8 +1183,9 @@ function revisionlogoflat(dc, _badMs)
 	project_batch_unchecked(revisionLogoFlatPointsInner, 0, 26);
 
 	// draw
-	if (revisionLogoFlatMaxFaces < revisionLogoFlatDrawListCount) {
-		revisionLogoFlatDrawListCount = revisionLogoFlatMaxFaces;
+	var mf = revisionLogoFlatMaxFaces / 2; // it's /2 because the value is *2 to make it slower
+	if (mf < revisionLogoFlatDrawListCount) {
+		revisionLogoFlatDrawListCount = mf;
 	}
 	dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
 	for (var a = 0; a < revisionLogoFlatDrawListCount; a++) {
@@ -1770,7 +1770,7 @@ var started = false;
 var revisionLogoFullTimeLeft = -1;
 var boingBallFadeCircleRadius = 0;
 var flatRevStartBadMs = 0;
-var revisionLogoFlatMaxFaces = 16+18+12;
+var revisionLogoFlatMaxFaces = (16+18+12)*2;
 
 	// Update the view
 	function onUpdate(dc)
