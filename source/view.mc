@@ -1277,7 +1277,7 @@ function torus(dc)
 /*jeanine:p:i:9;p:10;a:t;x:3.75;*/
 var scrollerBmLetter;
 var scrollerBmAll;
-var scrollerText = "greetings go here  Echtzeit    spacepigs    Slipstream    Ninjadev    SpeckDrumm    Moonbase    scenesat    BaaS".toCharArray();
+var scrollerText = "Echtzeit    spacepigs    Slipstream    NDF    Ninjadev    Desire    SpeckDrumm    Moonbase    scenesat    BaaS".toCharArray();
 var scrollerInitialDraw = true;
 var scrollerAngle = 0;
 
