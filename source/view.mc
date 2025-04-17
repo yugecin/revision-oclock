@@ -1515,6 +1515,7 @@ const D_5 = 587;
 const DS5 = 622;
 const FS5 = 740;
 const GS5 = 831;
+const C_6 = 1046;
 
 const tones = [
 	[
