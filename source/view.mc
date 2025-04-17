@@ -1492,7 +1492,7 @@ function cubes(dc, goodS, badMs)
 		}
 	}
 }
-/*jeanine:p:i:2;p:6;a:r;x:444.00;*/
+/*jeanine:p:i:2;p:6;a:r;x:13.00;*/
 
 const t = 125;
 const B_3 = 246;
@@ -1729,7 +1729,9 @@ const tones = [
 	],
 	[
 		new Attention.ToneProfile(C_5, t*4),
+		new Attention.ToneProfile(C_6, t*1),
 		new Attention.ToneProfile(C_5, t*1),
+		new Attention.ToneProfile(C_6, t*1),
 		new Attention.ToneProfile(C_5, t*1),
 		new Attention.ToneProfile(C_4, t*3),
 		new Attention.ToneProfile(0, t*1),
